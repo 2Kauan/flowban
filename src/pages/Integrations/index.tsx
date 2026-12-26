@@ -109,7 +109,7 @@ export default function Integrations() {
       await new Promise(r => setTimeout(r, 600));
       try {
         const redirectTo = isNative
-          ? 'com.flowkanban.app://integrations'
+          ? 'com.flowban.app://integrations'
           : `${window.location.origin}/integrations`;
 
         const { error } = await supabase.auth.signInWithOAuth({
@@ -146,7 +146,7 @@ export default function Integrations() {
     setConnectingId('google_calendar');
     try {
       const redirectTo = isNative
-        ? 'com.flowkanban.app://integrations'
+        ? 'com.flowban.app://integrations'
         : `${window.location.origin}/integrations`;
 
       const { error } = await supabase.auth.signInWithOAuth({

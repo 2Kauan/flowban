@@ -159,7 +159,7 @@ export default function SharedProject() {
   const handleGoogleLogin = async () => {
     try {
       const redirectTo = isNative
-        ? `com.flowkanban.app://shared/${token}`
+        ? `com.flowban.app://shared/${token}`
         : `${window.location.origin}/shared/${token}`;
 
       const { error } = await supabase.auth.signInWithOAuth({
