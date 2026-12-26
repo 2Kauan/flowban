@@ -19,6 +19,22 @@
     <link rel="manifest" href="/manifest.json" />
     <meta name="theme-color" content="#863BFF" />
     <meta name="application-name" content="FlowBan" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('flowban-theme');
+          // Default: light. Apenas aplica 'dark' se o usuario escolheu explicitamente.
+          if (saved === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {
+          // localStorage indisponivel; defaults a light
+          document.documentElement.classList.remove('dark');
+        }
+      })();
+    </script>
     <meta name="apple-mobile-web-app-title" content="FlowBan" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />

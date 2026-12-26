@@ -13,7 +13,8 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<Theme>(() => {
     const saved = localStorage.getItem('flowban-theme') as Theme;
-    return saved || 'system';
+    // Default para 'light' em primeiro acesso. 'system' e 'dark' sao opcoes manuais do usuario.
+    return saved || 'light';
   });
 
   const [isDark, setIsDark] = useState(false);

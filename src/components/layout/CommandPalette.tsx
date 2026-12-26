@@ -3,6 +3,7 @@ import { Command } from 'cmdk';
 import { useNavigate } from 'react-router-dom';
 import { FolderKanban, Settings, LogOut, Sun, Moon, Search, User } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
+import { useTheme } from '@/contexts/ThemeContext';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/lib/supabase';
 
@@ -10,6 +11,7 @@ export function CommandPalette() {
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
   const { user, signOut } = useAuth();
+  const { setTheme, theme } = useTheme();
   
   const { data: projects } = useQuery({
     queryKey: ['projects', user?.id],
@@ -45,14 +47,7 @@ export function CommandPalette() {
   };
 
   const toggleTheme = () => {
-    const isDark = document.documentElement.classList.contains('dark');
-    if (isDark) {
-      document.documentElement.classList.remove('dark');
-      localStorage.theme = 'light';
-    } else {
-      document.documentElement.classList.add('dark');
-      localStorage.theme = 'dark';
-    }
+    setTheme(theme === 'dark' ? 'light' : 'dark');
   };
 
   if (!open) return null;
