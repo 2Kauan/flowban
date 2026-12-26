@@ -37,6 +37,8 @@ const ProjectAI = lazy(() => import('@/pages/Project/AI'));
 const ProjectCheckout = lazy(() => import('@/pages/ProjectCheckout'));
 const ResetPassword = lazy(() => import('@/pages/Auth/ResetPassword'));
 const ShareTarget = lazy(() => import('@/pages/ShareTarget'));
+const Privacy = lazy(() => import('@/pages/Privacy'));
+const Terms = lazy(() => import('@/pages/Terms'));
 
 function PageLoadingFallback() {
   return (
@@ -68,6 +70,8 @@ export function AppRoutes() {
             <Route path="/" element={<RootRoute />} />
             <Route path="/shared/:token" element={<SharedProject />} />
             <Route path="/preview" element={<Preview />} />
+            <Route path="/privacidade" element={<Privacy />} />
+            <Route path="/termos" element={<Terms />} />
             <Route path="/reset-password" element={<ResetPassword />} />
             
             {/* Rotas para visitantes apenas */}

@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Sidebar } from '@/components/layout/Sidebar';
 import { TopHeader } from '@/components/layout/TopHeader';
 import { useAuth } from '@/contexts/AuthContext';
-import { Save, User, Mail, Loader2, Camera, Bell, Sun, Moon, Monitor } from 'lucide-react';
+import { Save, User, Mail, Loader2, Camera, Bell, Sun, Moon, Monitor, FileText, Shield } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { toast } from 'sonner';
 import { getFriendlyErrorMessage } from '@/utils/errorMessages';
@@ -314,6 +314,47 @@ export default function Settings() {
                   <Monitor size={24} className={theme === 'system' ? 'text-primary dark:text-white' : ''} />
                   <span className="text-sm font-semibold">Sistema</span>
                 </button>
+              </div>
+            </div>
+
+            {/* Seção Legal */}
+            <div className="bg-card border border-border/60 rounded-xl p-6 shadow-sm">
+              <h2 className="text-lg font-bold mb-4 flex items-center gap-2">
+                <FileText size={20} className="text-primary" />
+                Documentos Legais
+              </h2>
+              <p className="text-xs text-muted-foreground mb-4">
+                Consulte nossos termos e políticas para entender como o FlowBan trata seus dados e o uso do serviço.
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <a
+                  href="/privacidade"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between p-4 bg-muted/30 border border-border rounded-lg hover:bg-muted/50 transition-colors"
+                >
+                  <div>
+                    <h3 className="font-semibold text-sm text-foreground">Política de Privacidade</h3>
+                    <p className="text-xs text-muted-foreground">
+                      Como coletamos, usamos e protegemos seus dados.
+                    </p>
+                  </div>
+                  <Shield size={16} className="text-muted-foreground/50" />
+                </a>
+                <a
+                  href="/termos"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between p-4 bg-muted/30 border border-border rounded-lg hover:bg-muted/50 transition-colors"
+                >
+                  <div>
+                    <h3 className="font-semibold text-sm text-foreground">Termos de Serviço</h3>
+                    <p className="text-xs text-muted-foreground">
+                      Regras de uso do FlowBan e responsabilidades.
+                    </p>
+                  </div>
+                  <FileText size={16} className="text-muted-foreground/50" />
+                </a>
               </div>
             </div>
 

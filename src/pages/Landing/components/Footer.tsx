@@ -42,8 +42,8 @@ export function Footer() {
           <div>
             <h4 className="font-bold mb-4 text-foreground">Legal</h4>
             <ul className="space-y-3 text-sm text-muted-foreground">
-              <li><a href="#" className="hover:text-primary transition-colors">Privacidade</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">Termos de Uso</a></li>
+              <li><a href="/privacidade" className="hover:text-primary transition-colors">Política de Privacidade</a></li>
+              <li><a href="/termos" className="hover:text-primary transition-colors">Termos de Serviço</a></li>
               <li><a href="#" className="hover:text-primary transition-colors">Segurança</a></li>
             </ul>
           </div>

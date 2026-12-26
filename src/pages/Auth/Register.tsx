@@ -179,6 +179,12 @@ export default function Register() {
             Faça login
           </Link>
         </div>
+
+        <div className="mt-6 flex items-center justify-center gap-4 text-xs text-muted-foreground/60">
+          <a href="/privacidade" className="hover:underline">Política de Privacidade</a>
+          <span className="w-px h-3 bg-border/40 mx-1"></span>
+          <a href="/termos" className="hover:underline">Termos de Serviço</a>
+        </div>
       </motion.div>
     </div>
   );
