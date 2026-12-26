@@ -252,7 +252,7 @@ export default function ProjectCheckout() {
               Desbloqueie o poder da IA
             </h1>
             <p className="text-muted-foreground text-lg">
-              Faça o upgrade do projeto <strong className="text-foreground">"{project.name}"</strong> para ter acesso ilimitado às ferramentas de Inteligência Artificial do DevBan.
+              Faça o upgrade do projeto <strong className="text-foreground">"{project.name}"</strong> para ter acesso ilimitado às ferramentas de Inteligência Artificial do FlowBan.
             </p>
           </div>
 

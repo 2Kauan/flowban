@@ -21,10 +21,10 @@ export function useFavorites(userId: string | undefined) {
 
         const ids = data ? data.map((fav: any) => fav.project_id) : [];
         setFavorites(ids);
-        localStorage.setItem(`devban_favorites_${userId}`, JSON.stringify(ids));
+        localStorage.setItem(`flowban_favorites_${userId}`, JSON.stringify(ids));
       } catch (e) {
         console.error('Error loading favorites from DB:', e);
-        const stored = localStorage.getItem(`devban_favorites_${userId}`);
+        const stored = localStorage.getItem(`flowban_favorites_${userId}`);
         if (stored) {
           try {
             setFavorites(JSON.parse(stored));
@@ -40,7 +40,7 @@ export function useFavorites(userId: string | undefined) {
     loadFavorites();
 
     const handleStorageChange = (e: StorageEvent) => {
-      if (e.key === `devban_favorites_${userId}`) {
+      if (e.key === `flowban_favorites_${userId}`) {
         loadFavorites();
       }
     };
@@ -50,11 +50,11 @@ export function useFavorites(userId: string | undefined) {
     };
 
     window.addEventListener('storage', handleStorageChange);
-    window.addEventListener('devban_favorites_updated', handleCustomEvent);
+    window.addEventListener('flowban_favorites_updated', handleCustomEvent);
 
     return () => {
       window.removeEventListener('storage', handleStorageChange);
-      window.removeEventListener('devban_favorites_updated', handleCustomEvent);
+      window.removeEventListener('flowban_favorites_updated', handleCustomEvent);
     };
   }, [userId]);
 
@@ -66,7 +66,7 @@ export function useFavorites(userId: string | undefined) {
     
     // Optimistic local state update
     setFavorites(newFavs);
-    localStorage.setItem(`devban_favorites_${userId}`, JSON.stringify(newFavs));
+    localStorage.setItem(`flowban_favorites_${userId}`, JSON.stringify(newFavs));
 
     try {
       if (isFav) {
@@ -84,7 +84,7 @@ export function useFavorites(userId: string | undefined) {
       }
       
       // Dispatch event to sync state after successful DB write
-      window.dispatchEvent(new Event('devban_favorites_updated'));
+      window.dispatchEvent(new Event('flowban_favorites_updated'));
     } catch (e) {
       console.error('Error toggling favorite in DB:', e);
       // Revert in case of error
@@ -95,8 +95,8 @@ export function useFavorites(userId: string | undefined) {
           .eq('user_id', userId);
         const ids = data ? data.map((fav: any) => fav.project_id) : [];
         setFavorites(ids);
-        localStorage.setItem(`devban_favorites_${userId}`, JSON.stringify(ids));
-        window.dispatchEvent(new Event('devban_favorites_updated'));
+        localStorage.setItem(`flowban_favorites_${userId}`, JSON.stringify(ids));
+        window.dispatchEvent(new Event('flowban_favorites_updated'));
       } catch (err) {
         // ignore
       }

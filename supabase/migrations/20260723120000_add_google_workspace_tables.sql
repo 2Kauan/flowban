@@ -28,7 +28,7 @@ create table if not exists public.google_resources (
   integration_id uuid references public.google_integrations on delete cascade,
   resource_id text not null, -- ID do Google (file_id, folder_id, calendar_id, etc)
   resource_type text not null,
-  devban_entity_id uuid, -- card_id ou project_id
+  flowban_entity_id uuid, -- card_id ou project_id
   metadata jsonb default '{}',
   created_at timestamp with time zone default now()
 );

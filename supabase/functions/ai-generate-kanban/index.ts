@@ -70,8 +70,8 @@ serve(async (req) => {
             method: 'POST',
             headers: {
               'Authorization': `Bearer ${openrouterKey}`,
-              'HTTP-Referer': 'https://devban.app',
-              'X-Title': 'DevBan',
+              'HTTP-Referer': 'https://flowban.app',
+              'X-Title': 'FlowBan',
               'Content-Type': 'application/json'
             },
             body: JSON.stringify({

@@ -1,4 +1,4 @@
-package com.flowkanban.app;
+package com.flowban.app;
 
 import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
@@ -48,9 +48,9 @@ public class PinnedCardWidgetProvider extends AppWidgetProvider {
 
             // Click Intent to open app directly on that project/card
             Intent clickIntent = new Intent(Intent.ACTION_VIEW);
-            String deepLink = "com.flowkanban.app://dashboard";
+            String deepLink = "com.flowban.app://dashboard";
             if (!projectId.isEmpty()) {
-                deepLink = "com.flowkanban.app://project/" + projectId;
+                deepLink = "com.flowban.app://project/" + projectId;
             }
             clickIntent.setData(Uri.parse(deepLink));
             clickIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);

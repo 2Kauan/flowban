@@ -52,7 +52,7 @@ export function Hero() {
           transition={{ duration: 0.5, delay: 0.2 }}
           className="text-lg md:text-xl text-muted-foreground max-w-2xl mb-10"
         >
-          O DevBan é um Kanban poderoso impulsionado por <b>Inteligência Artificial</b>. Transforme textos e imagens em tarefas automaticamente em uma plataforma premium e minimalista.
+          O FlowBan é um Kanban poderoso impulsionado por <b>Inteligência Artificial</b>. Transforme textos e imagens em tarefas automaticamente em uma plataforma premium e minimalista.
         </motion.p>
 
         <motion.div
@@ -91,7 +91,7 @@ export function Hero() {
               <div className="w-3 h-3 rounded-full bg-green-500/80" />
             </div>
             <div className="mx-auto w-1/3 h-6 bg-background rounded-md border border-border/50 flex items-center justify-center">
-              <span className="text-[10px] text-muted-foreground font-mono">devban.app</span>
+              <span className="text-[10px] text-muted-foreground font-mono">flowban.app</span>
             </div>
           </div>
           

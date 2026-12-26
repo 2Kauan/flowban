@@ -1,7 +1,7 @@
 import { supabase } from '@/lib/supabase';
 import type { QueryClient } from '@tanstack/react-query';
 
-const RECENT_KEY = 'devban_recent_touch_';
+const RECENT_KEY = 'flowban_recent_touch_';
 
 export function getLocalTouchTimestamp(projectId: string): number {
   try {

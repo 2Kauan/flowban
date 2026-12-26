@@ -15,14 +15,14 @@ export default function ShareTarget() {
     if (isLoading) return;
 
     if (!user) {
-      toast.info('Por favor, faça login para processar o arquivo compartilhado no DevBan.');
+      toast.info('Por favor, faça login para processar o arquivo compartilhado no FlowBan.');
       navigate('/login?redirect=/share-target');
       return;
     }
 
     const processShareTarget = async () => {
       try {
-        setStatusText('Buscando seus projetos no DevBan...');
+        setStatusText('Buscando seus projetos no FlowBan...');
         
         // Busca os projetos onde o usuário é proprietário
         const { data: projects, error } = await supabase
@@ -50,7 +50,7 @@ export default function ShareTarget() {
           navigate(`/project/${targetProject.id}/ai`);
         } else {
           // Caso NÃO tenha o PREMIUM (is_free === true)
-          toast.info('Recurso de IA bloqueado. Redirecionando para a tela de pagamento do DevBan AI...');
+          toast.info('Recurso de IA bloqueado. Redirecionando para a tela de pagamento do FlowBan AI...');
           navigate(`/project/${targetProject.id}/checkout`);
         }
       } catch (err: any) {
@@ -72,7 +72,7 @@ export default function ShareTarget() {
       </div>
 
       <h2 className="text-2xl md:text-3xl font-extrabold text-foreground mb-3 tracking-tight">
-        DevBan Compartilhamento
+        FlowBan Compartilhamento
       </h2>
       
       <p className="text-muted-foreground text-sm max-w-sm leading-relaxed mb-8">

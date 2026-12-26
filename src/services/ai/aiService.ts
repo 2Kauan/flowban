@@ -88,7 +88,7 @@ export const aiService = {
           image_url: { url }
         }));
       } catch (err) {
-        console.warn('[DevBan AI] Erro ao comprimir e converter imagem para Data URL:', err);
+        console.warn('[FlowBan AI] Erro ao comprimir e converter imagem para Data URL:', err);
       }
     }
 
@@ -120,7 +120,7 @@ export const aiService = {
       if (!detailMsg && error?.message) detailMsg = error.message;
       if (data?.error) detailMsg = data.error;
     } catch (err: any) {
-      console.warn('[DevBan AI] Tentativa via SDK falhou, tentando fetch direto:', err);
+      console.warn('[FlowBan AI] Tentativa via SDK falhou, tentando fetch direto:', err);
     }
 
     // 2. Fallback via fetch direto para a Edge Function (melhor compatibilidade com APK móvel)
@@ -148,7 +148,7 @@ export const aiService = {
         detailMsg = json.error;
       }
     } catch (fetchErr: any) {
-      console.error('[DevBan AI] Erro no fetch direto da Edge Function:', fetchErr);
+      console.error('[FlowBan AI] Erro no fetch direto da Edge Function:', fetchErr);
     }
 
     const finalErrMsg = detailMsg && detailMsg !== 'Failed to fetch'

@@ -65,7 +65,7 @@ export function useSharedProjectQuery(token: string | undefined) {
 
       let parsedColumns = colsData;
       try {
-        const localColSettings = JSON.parse(localStorage.getItem('devban_local_column_settings') || '{}');
+        const localColSettings = JSON.parse(localStorage.getItem('flowban_local_column_settings') || '{}');
         parsedColumns = colsData.map(c => ({
           ...c,
           sort_by_category: c.sort_by_category ?? localColSettings[c.id]?.sort_by_category ?? false

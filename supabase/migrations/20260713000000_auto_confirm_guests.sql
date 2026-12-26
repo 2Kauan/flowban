@@ -2,7 +2,7 @@
 CREATE OR REPLACE FUNCTION public.auto_confirm_guests()
 RETURNS TRIGGER AS $$
 BEGIN
-  IF NEW.email LIKE '%@guest.devban.local' THEN
+  IF NEW.email LIKE '%@guest.flowban.local' THEN
     NEW.email_confirmed_at = NOW();
   END IF;
   RETURN NEW;

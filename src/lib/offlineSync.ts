@@ -1,9 +1,9 @@
 import { supabase } from '@/lib/supabase';
 import { toast } from 'sonner';
 
-const SYNC_QUEUE_KEY = 'devban_sync_queue';
-const CACHE_PREFIX = 'devban_board_cache_';
-const PROJECTS_CACHE_KEY = 'devban_cached_projects_list';
+const SYNC_QUEUE_KEY = 'flowban_sync_queue';
+const CACHE_PREFIX = 'flowban_board_cache_';
+const PROJECTS_CACHE_KEY = 'flowban_cached_projects_list';
 
 type SyncAction = 'upsert' | 'insert' | 'delete' | 'update';
 

@@ -3,7 +3,7 @@ import { toast } from 'sonner';
 import { getFriendlyErrorMessage } from '@/utils/errorMessages';
 
 const callGoogleTasksApi = async (targetUrl: string, method: string = 'GET', body?: any) => {
-  const localToken = localStorage.getItem('devban_gcal_token');
+  const localToken = localStorage.getItem('flowban_gcal_token');
 
   if (localToken) {
     try {
@@ -19,7 +19,7 @@ const callGoogleTasksApi = async (targetUrl: string, method: string = 'GET', bod
       if (response.ok || response.status !== 401) {
         return response;
       }
-      localStorage.removeItem('devban_gcal_token');
+      localStorage.removeItem('flowban_gcal_token');
     } catch (e) {
       console.error('Direct Tasks API call failed, trying proxy...', e);
     }
@@ -43,7 +43,7 @@ const callGoogleTasksApi = async (targetUrl: string, method: string = 'GET', bod
 };
 
 export const isCardEligibleForGoogleTasksSync = (cardProjectId?: string | null): boolean => {
-  const saved = localStorage.getItem('devban_integrations');
+  const saved = localStorage.getItem('flowban_integrations');
   if (!saved) return true;
 
   try {
@@ -85,7 +85,7 @@ export const syncCardToGoogleTasks = async (cardId: string, showToast = false) =
     const { data: mappedResource } = await supabase
       .from('google_resources')
       .select('*')
-      .eq('devban_entity_id', cardId)
+      .eq('flowban_entity_id', cardId)
       .eq('resource_type', 'task')
       .maybeSingle();
 
@@ -141,7 +141,7 @@ export const syncCardToGoogleTasks = async (cardId: string, showToast = false) =
             integration_id: integration.id,
             resource_id: taskId,
             resource_type: 'task',
-            devban_entity_id: cardId
+            flowban_entity_id: cardId
           });
         }
         toast.success('🎉 Tarefa adicionada ao Google Tarefas!');
@@ -159,7 +159,7 @@ export const deleteGoogleTask = async (cardId: string) => {
     const { data: mappedResource } = await supabase
       .from('google_resources')
       .select('*')
-      .eq('devban_entity_id', cardId)
+      .eq('flowban_entity_id', cardId)
       .eq('resource_type', 'task')
       .maybeSingle();
 
@@ -259,7 +259,7 @@ export const syncGoogleTasksToDevban = async () => {
           await supabase
             .from('cards')
             .update(updateData)
-            .eq('id', resource.devban_entity_id);
+            .eq('id', resource.flowban_entity_id);
         }
       }
     }

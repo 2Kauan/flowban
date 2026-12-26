@@ -1,4 +1,4 @@
-  <h1>🚀 DevBan</h1>
+  <h1>🚀 FlowBan</h1>
   <p><strong>A plataforma definitiva de Gestão Ágil para Equipes de Tecnologia e Desenvolvedores.</strong></p>
   
   <p>
@@ -13,7 +13,7 @@
 
 ## 🎯 Visão Geral
 
-O **DevBan** é uma plataforma SaaS premium e moderna desenvolvida com foco total na produtividade de times de engenharia de software e equipes de tecnologia. Muito mais que um simples quadro Kanban, o DevBan une design de ponta, interações dinâmicas e funcionalidades essenciais para que desenvolvedores organizem tarefas, compartilhem progresso e acompanhem a evolução de seus produtos em tempo real.
+O **FlowBan** é uma plataforma SaaS premium e moderna desenvolvida com foco total na produtividade de times de engenharia de software e equipes de tecnologia. Muito mais que um simples quadro Kanban, o FlowBan une design de ponta, interações dinâmicas e funcionalidades essenciais para que desenvolvedores organizem tarefas, compartilhem progresso e acompanhem a evolução de seus produtos em tempo real.
 
 Nossa missão é entregar uma experiência **fluida, rápida e sem atritos**, garantindo que a gestão do seu projeto nunca seja um obstáculo para a entrega de código de qualidade.
 
@@ -40,7 +40,7 @@ Nossa missão é entregar uma experiência **fluida, rápida e sem atritos**, ga
 
 ## 💎 Diferenciais
 
-O DevBan se destaca por sua **Estética Premium** e atenção meticulosa aos detalhes:
+O FlowBan se destaca por sua **Estética Premium** e atenção meticulosa aos detalhes:
 1. **Design UI/UX Impecável**: Paleta de cores moderna, Dark Mode sofisticado, efeitos *glassmorphism* e microinterações que geram engajamento.
 2. **Performance Extrema**: Atualizações otimistas e cache inteligente para que a interface responda instantaneamente a cada clique.
 3. **Plataforma Híbrida**: Código base inteligente que roda tanto na Web quanto de forma nativa como aplicativo Android.

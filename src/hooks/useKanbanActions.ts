@@ -285,9 +285,9 @@ export function useKanbanActions({
           if (retryError) throw retryError;
           
           try {
-            const localColSettings = JSON.parse(localStorage.getItem('devban_local_column_settings') || '{}');
+            const localColSettings = JSON.parse(localStorage.getItem('flowban_local_column_settings') || '{}');
             localColSettings[columnId] = { sort_by_category: !!sort_by_category };
-            localStorage.setItem('devban_local_column_settings', JSON.stringify(localColSettings));
+            localStorage.setItem('flowban_local_column_settings', JSON.stringify(localColSettings));
           } catch {}
         } else {
           throw error;

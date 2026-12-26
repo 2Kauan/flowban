@@ -8,8 +8,8 @@ export function Footer() {
           {/* Logo & Info */}
           <div className="md:col-span-1 flex flex-col gap-4">
             <Link to="/" className="block w-fit -ml-11 qsm:-ml-9">
-              <img src="/logo-devban.webp" alt="DevBan" className="h-25 w-auto object-contain object-left dark:hidden" />
-              <img src="/logo-branca2.png" alt="DevBan" className="h-25 w-auto object-contain object-left hidden dark:block" />
+              <img src="/nome-flowban-preta.png" alt="FlowBan" className="h-25 w-auto object-contain object-left dark:hidden" />
+              <img src="/nome-flowban-branca.png" alt="FlowBan" className="h-25 w-auto object-contain object-left hidden dark:block" />
             </Link>
             <p className="text-sm text-muted-foreground mt-2">
               O quadro Kanban premium focado na velocidade e clareza do seu fluxo de trabalho.
@@ -50,7 +50,7 @@ export function Footer() {
         </div>
 
         <div className="pt-8 border-t border-border/40 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-muted-foreground">
-          <p>© {new Date().getFullYear()} DevBan. Todos os direitos reservados.</p>
+          <p>© {new Date().getFullYear()} FlowBan. Todos os direitos reservados.</p>
           <div className="flex gap-4">
             <a href="#" className="hover:text-foreground transition-colors">X (Twitter)</a>
             <a href="#" className="hover:text-foreground transition-colors">GitHub</a>

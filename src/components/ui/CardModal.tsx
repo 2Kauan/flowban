@@ -415,7 +415,7 @@ export function CardModal({ card, isOpen, onClose, onUpdate, onOptimisticDelete,
       setChecklists([...checklists, { ...data, items: [] }]);
       setSaveStatus('saved');
       if (card?.id) {
-        window.dispatchEvent(new CustomEvent('devban_checklist_updated', { detail: { cardId: card.id } }));
+        window.dispatchEvent(new CustomEvent('flowban_checklist_updated', { detail: { cardId: card.id } }));
       }
       onUpdate();
     } catch (error: any) {
@@ -454,7 +454,7 @@ export function CardModal({ card, isOpen, onClose, onUpdate, onOptimisticDelete,
       setNewItemText('');
       setSaveStatus('saved');
       if (card?.id) {
-        window.dispatchEvent(new CustomEvent('devban_checklist_updated', { detail: { cardId: card.id } }));
+        window.dispatchEvent(new CustomEvent('flowban_checklist_updated', { detail: { cardId: card.id } }));
       }
       onUpdate();
     } catch (error: any) {
@@ -480,7 +480,7 @@ export function CardModal({ card, isOpen, onClose, onUpdate, onOptimisticDelete,
       if (error) throw error;
       setSaveStatus('saved');
       if (card?.id) {
-        window.dispatchEvent(new CustomEvent('devban_checklist_updated', { detail: { cardId: card.id } }));
+        window.dispatchEvent(new CustomEvent('flowban_checklist_updated', { detail: { cardId: card.id } }));
       }
       onUpdate();
     } catch (error: any) {
@@ -803,7 +803,7 @@ export function CardModal({ card, isOpen, onClose, onUpdate, onOptimisticDelete,
                                           items: c.items.filter(i => i.id !== item.id)
                                         })));
                                         if (card?.id) {
-                                          window.dispatchEvent(new CustomEvent('devban_checklist_updated', { detail: { cardId: card.id } }));
+                                          window.dispatchEvent(new CustomEvent('flowban_checklist_updated', { detail: { cardId: card.id } }));
                                         }
                                         onUpdate();
                                       } catch {

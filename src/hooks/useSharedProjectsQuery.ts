@@ -4,7 +4,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import type { Project } from '@/types/database';
 import { sortProjectsByRecent } from '@/utils/recentProjects';
 
-const CACHE_KEY = 'devban_shared_projects_cache_';
+const CACHE_KEY = 'flowban_shared_projects_cache_';
 const CACHE_TTL = 1000 * 60 * 5;
 
 export interface SharedProject extends Project {

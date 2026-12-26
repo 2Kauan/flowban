@@ -4,7 +4,7 @@ import { toast } from 'sonner';
 import { getFriendlyErrorMessage } from '@/utils/errorMessages';
 
 const callGoogleProxy = async (targetUrl: string, method: string = 'GET', body?: any) => {
-  const localToken = localStorage.getItem('devban_gcal_token');
+  const localToken = localStorage.getItem('flowban_gcal_token');
   
   if (localToken) {
     try {
@@ -22,7 +22,7 @@ const callGoogleProxy = async (targetUrl: string, method: string = 'GET', body?:
       }
       
       // Token is invalid/expired
-      localStorage.removeItem('devban_gcal_token');
+      localStorage.removeItem('flowban_gcal_token');
     } catch (e) {
       console.error('Direct Google API call failed, trying proxy...', e);
     }
@@ -199,7 +199,7 @@ export const fetchCardFullDetails = async (cardId: string, overrideColumnId?: st
 };
 
 export const isCardEligibleForGoogleSync = (cardProjectId?: string | null): boolean => {
-  const saved = localStorage.getItem('devban_integrations');
+  const saved = localStorage.getItem('flowban_integrations');
   if (!saved) return true;
 
   try {
@@ -217,7 +217,7 @@ export const isCardEligibleForGoogleSync = (cardProjectId?: string | null): bool
       }
     }
   } catch (e) {
-    console.error('Error parsing devban_integrations:', e);
+    console.error('Error parsing flowban_integrations:', e);
   }
 
   return true;
@@ -387,8 +387,8 @@ export const syncGoogleCalendarToDevban = async () => {
       const eventId = item.id || '';
       let cardId: string | null = null;
 
-      if (eventId.startsWith('devban')) {
-        const cleanUuid = eventId.replace('devban', '');
+      if (eventId.startsWith('flowban')) {
+        const cleanUuid = eventId.replace('flowban', '');
         if (cleanUuid.length === 32) {
           cardId = `${cleanUuid.substring(0, 8)}-${cleanUuid.substring(8, 12)}-${cleanUuid.substring(12, 16)}-${cleanUuid.substring(16, 20)}-${cleanUuid.substring(20)}`;
         }

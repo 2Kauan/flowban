@@ -136,16 +136,16 @@ async function processEvents(items: any[], supabaseClient: any) {
     const eventId = item.id || "";
     let cardId: string | null = null;
 
-    if (eventId.startsWith("devban")) {
-      const cleanUuid = eventId.replace("devban", "");
+    if (eventId.startsWith("flowban")) {
+      const cleanUuid = eventId.replace("flowban", "");
       cardId = reconstructUuid(cleanUuid);
     } else {
       const { data: res } = await supabaseClient
         .from("google_resources")
-        .select("devban_entity_id")
+        .select("flowban_entity_id")
         .eq("resource_id", eventId)
         .maybeSingle();
-      if (res) cardId = res.devban_entity_id;
+      if (res) cardId = res.flowban_entity_id;
     }
 
     if (cardId) {

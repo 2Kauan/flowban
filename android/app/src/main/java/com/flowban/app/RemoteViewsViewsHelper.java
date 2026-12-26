@@ -1,4 +1,4 @@
-package com.flowkanban.app;
+package com.flowban.app;
 
 import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
@@ -40,28 +40,28 @@ public class RemoteViewsViewsHelper {
 
     private static void setupQuickActions(Context context, RemoteViews views, int appWidgetId) {
         // Nova Tarefa
-        Intent addIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("com.flowkanban.app://dashboard?action=new_task"));
+        Intent addIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("com.flowban.app://dashboard?action=new_task"));
         addIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         views.setOnClickPendingIntent(R.id.btn_action_new_task, PendingIntent.getActivity(
             context, appWidgetId * 10 + 1, addIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
         ));
 
         // Pesquisar
-        Intent searchIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("com.flowkanban.app://dashboard?action=search"));
+        Intent searchIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("com.flowban.app://dashboard?action=search"));
         searchIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         views.setOnClickPendingIntent(R.id.btn_action_search, PendingIntent.getActivity(
             context, appWidgetId * 10 + 2, searchIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
         ));
 
         // Agenda/Calendário
-        Intent calIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("com.flowkanban.app://calendar"));
+        Intent calIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("com.flowban.app://calendar"));
         calIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         views.setOnClickPendingIntent(R.id.btn_action_calendar, PendingIntent.getActivity(
             context, appWidgetId * 10 + 3, calIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
         ));
 
         // Dashboard
-        Intent dashIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("com.flowkanban.app://dashboard"));
+        Intent dashIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("com.flowban.app://dashboard"));
         dashIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         views.setOnClickPendingIntent(R.id.btn_action_dashboard, PendingIntent.getActivity(
             context, appWidgetId * 10 + 4, dashIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
@@ -113,7 +113,7 @@ public class RemoteViewsViewsHelper {
 
     private static void setupListWidget(Context context, RemoteViews views, int appWidgetId, String widgetType) {
         // Change title based on type
-        String title = "DevBan";
+        String title = "FlowBan";
         if ("list_overdue".equals(widgetType)) title = "Atrasadas";
         else if ("list_progress".equals(widgetType)) title = "Em Andamento";
         else if ("list_completed".equals(widgetType)) title = "Concluídas";
@@ -130,7 +130,7 @@ public class RemoteViewsViewsHelper {
 
         // Add Click Intent for the "+" button
         Intent addIntent = new Intent(Intent.ACTION_VIEW);
-        addIntent.setData(Uri.parse("com.flowkanban.app://dashboard?action=new_task"));
+        addIntent.setData(Uri.parse("com.flowban.app://dashboard?action=new_task"));
         addIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         PendingIntent addPendingIntent = PendingIntent.getActivity(
             context, appWidgetId * 100, addIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE

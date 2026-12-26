@@ -34,7 +34,7 @@ export function TeamsSection() {
               Feito para equipes de todos os tamanhos.
             </h2>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              Trabalhar sozinho é bom, em equipe é incrível. O DevBan conta com um sistema de permissões 
+              Trabalhar sozinho é bom, em equipe é incrível. O FlowBan conta com um sistema de permissões 
               robusto que protege a integridade do seu projeto sem gerar gargalos na comunicação.
             </p>
             <p className="text-lg text-muted-foreground leading-relaxed">

@@ -8,8 +8,8 @@ export class NotificationService {
   static async initChannels(): Promise<void> {
     try {
       await LocalNotifications.createChannel({
-        id: 'devban_notifications',
-        name: 'Alertas e Prazos do DevBan',
+        id: 'flowban_notifications',
+        name: 'Alertas e Prazos do FlowBan',
         description: 'Notificações de alta importância, lembretes de tarefas e prazos',
         importance: 5, // IMPORTANCE_HIGH (banner popup, som, vibração e exibição em segundo plano)
         visibility: 1, // VISIBILITY_PUBLIC (visível na tela de bloqueio)
@@ -17,7 +17,7 @@ export class NotificationService {
         lights: true,
         lightColor: '#863BFF'
       });
-      console.log('[Notification] Canal "devban_notifications" configurado com sucesso.');
+      console.log('[Notification] Canal "flowban_notifications" configurado com sucesso.');
     } catch (err) {
       console.warn('Falha ao registrar canal de notificações:', err);
     }
@@ -71,7 +71,7 @@ export class NotificationService {
             body,
             id: notificationId,
             schedule: { at: new Date() },
-            channelId: 'devban_notifications',
+            channelId: 'flowban_notifications',
             smallIcon: 'ic_stat_logo',
             iconColor: '#863BFF',
             extra: { cardId, projectId }
@@ -116,25 +116,25 @@ export class NotificationService {
         {
           suffix: '_1d',
           time: subDays(dueDate, 1),
-          title: 'DevBan - Prazo Amanhã',
+          title: 'FlowBan - Prazo Amanhã',
           body: `Falta 1 dia para o vencimento da tarefa "${title}".`
         },
         {
           suffix: '_1h',
           time: subHours(dueDate, 1),
-          title: 'DevBan - Prazo em 1 Hora',
+          title: 'FlowBan - Prazo em 1 Hora',
           body: `Você tem 1 hora para concluir a tarefa "${title}".`
         },
         {
           suffix: '_5m',
           time: subMinutes(dueDate, 5),
-          title: 'DevBan - Vencimento Próximo',
+          title: 'FlowBan - Vencimento Próximo',
           body: `Faltam 5 minutos para a tarefa "${title}" vencer!`
         },
         {
           suffix: '_due',
           time: dueDate,
-          title: 'DevBan - Tarefa Vencendo Agora',
+          title: 'FlowBan - Tarefa Vencendo Agora',
           body: `Chegou o horário de vencimento da tarefa "${title}"!`
         }
       ];
@@ -152,7 +152,7 @@ export class NotificationService {
           title: alert.title,
           body: alert.body,
           schedule: { at: alert.time, allowWhileIdle: true },
-          channelId: 'devban_notifications',
+          channelId: 'flowban_notifications',
           smallIcon: 'ic_stat_logo',
           iconColor: '#863BFF',
           extra: { cardId, projectId }

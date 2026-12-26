@@ -1,4 +1,4 @@
-package com.flowkanban.app;
+package com.flowban.app;
 
 import android.appwidget.AppWidgetManager;
 import android.content.ComponentName;

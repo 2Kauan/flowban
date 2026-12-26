@@ -43,7 +43,7 @@ export function AIPaywall({ project }: AIPaywallProps) {
         </h2>
         
         <p className="text-muted-foreground text-lg mb-8 leading-relaxed">
-          O <strong>DevBan AI</strong> analisa seus documentos, anotações e imagens, transformando tudo em quadros Kanban organizados em segundos.
+          O <strong>FlowBan AI</strong> analisa seus documentos, anotações e imagens, transformando tudo em quadros Kanban organizados em segundos.
         </p>
 
         <div className="space-y-4 mb-10">

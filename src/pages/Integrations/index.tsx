@@ -37,7 +37,7 @@ export default function Integrations() {
   const { data: projects = [] } = useProjectsQuery();
   
   const [integrationsState, setIntegrationsState] = useState<Record<string, { active: boolean; projectId?: string; config?: any }>>(() => {
-    const saved = localStorage.getItem('devban_integrations');
+    const saved = localStorage.getItem('flowban_integrations');
     if (saved) {
       try { return JSON.parse(saved); } catch (_e) {}
     }
@@ -59,7 +59,7 @@ export default function Integrations() {
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
       if (session?.provider_token) {
-        localStorage.setItem('devban_gcal_token', session.provider_token);
+        localStorage.setItem('flowban_gcal_token', session.provider_token);
         const providerRefreshToken = (session as any).provider_refresh_token || undefined;
         subscribeToGoogleCalendarWebhook(providerRefreshToken);
       }
@@ -68,7 +68,7 @@ export default function Integrations() {
     supabase.auth.getUser().then(({ data: { user } }) => {
       if (user) {
         if (user.email) setUserEmail(user.email);
-        const hasToken = !!localStorage.getItem('devban_gcal_token');
+        const hasToken = !!localStorage.getItem('flowban_gcal_token');
         if (hasToken) {
           setIntegrationsState(prev => ({
             ...prev,
@@ -84,7 +84,7 @@ export default function Integrations() {
   }, []);
 
   useEffect(() => {
-    localStorage.setItem('devban_integrations', JSON.stringify(integrationsState));
+    localStorage.setItem('flowban_integrations', JSON.stringify(integrationsState));
   }, [integrationsState]);
 
   const currentAppProjectId = selectedModalApp ? (integrationsState[selectedModalApp]?.projectId || 'all') : 'all';
@@ -132,7 +132,7 @@ export default function Integrations() {
     }
 
     if (!nextActive && googleIds.includes(id)) {
-      localStorage.removeItem('devban_gcal_token');
+      localStorage.removeItem('flowban_gcal_token');
     }
 
     setIntegrationsState(prev => {

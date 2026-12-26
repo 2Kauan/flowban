@@ -83,9 +83,9 @@ export const KanbanCardInner = forwardRef<HTMLDivElement, KanbanCardProps>(
         }
       };
 
-      window.addEventListener('devban_checklist_updated', handleChecklistUpdate);
+      window.addEventListener('flowban_checklist_updated', handleChecklistUpdate);
       return () => {
-        window.removeEventListener('devban_checklist_updated', handleChecklistUpdate);
+        window.removeEventListener('flowban_checklist_updated', handleChecklistUpdate);
       };
     }, [card?.id, fetchChecklists]);
 

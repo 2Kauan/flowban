@@ -33,7 +33,7 @@ export default function Settings() {
   }, [profile]);
 
   useEffect(() => {
-    const enabled = localStorage.getItem('devban_notifications_enabled') === 'true';
+    const enabled = localStorage.getItem('flowban_notifications_enabled') === 'true';
     setNotificationsEnabled(enabled);
   }, []);
 
@@ -124,7 +124,7 @@ export default function Settings() {
     if (checked) {
       const granted = await NotificationService.requestPermissions();
       if (granted) {
-        localStorage.setItem('devban_notifications_enabled', 'true');
+        localStorage.setItem('flowban_notifications_enabled', 'true');
         setNotificationsEnabled(true);
         toast.success('Notificações ativadas com sucesso!');
         NotificationService.sendImmediateNotification(
@@ -132,12 +132,12 @@ export default function Settings() {
           'Você receberá notificações sobre seus prazos de entrega!'
         );
       } else {
-        localStorage.setItem('devban_notifications_enabled', 'false');
+        localStorage.setItem('flowban_notifications_enabled', 'false');
         setNotificationsEnabled(false);
         toast.error('Permissão de notificação negada pelo navegador ou dispositivo.');
       }
     } else {
-      localStorage.setItem('devban_notifications_enabled', 'false');
+      localStorage.setItem('flowban_notifications_enabled', 'false');
       setNotificationsEnabled(false);
       toast.success('Notificações desativadas.');
     }

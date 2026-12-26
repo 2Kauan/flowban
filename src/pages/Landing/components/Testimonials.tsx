@@ -5,7 +5,7 @@ const testimonials = [
     name: 'Sofia Martinez',
     role: 'Tech Lead @ Innovate',
     avatar: 'SM',
-    quote: 'Migramos todas as nossas sprints para o DevBan. A resposta visual é tão instantânea que usar outras ferramentas agora parece lento.',
+    quote: 'Migramos todas as nossas sprints para o FlowBan. A resposta visual é tão instantânea que usar outras ferramentas agora parece lento.',
   },
   {
     name: 'Lucas Ferreira',

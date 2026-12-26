@@ -121,7 +121,7 @@ export default function SharedProject() {
     
     setIsRequesting(true);
     try {
-      const email = `guest_${Date.now()}_${Math.random().toString(36).substring(2, 7)}@guest.devban.local`;
+      const email = `guest_${Date.now()}_${Math.random().toString(36).substring(2, 7)}@guest.flowban.local`;
       const password = Math.random().toString(36).slice(-8) + 'A1!';
       
       const { data: authData, error: authError } = await supabase.auth.signUp({

@@ -13,7 +13,7 @@ export function Header() {
           <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center shadow-sm">
             <span className="text-primary-foreground font-bold text-lg leading-none">D</span>
           </div>
-          <span className="font-bold text-xl tracking-tight">DevBan</span>
+          <span className="font-bold text-xl tracking-tight">FlowBan</span>
         </Link>
 
         <nav className="hidden md:flex items-center gap-8">

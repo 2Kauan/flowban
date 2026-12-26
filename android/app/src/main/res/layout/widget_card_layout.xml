@@ -24,7 +24,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="DevBan • Pinned"
+                android:text="FlowBan • Pinned"
                 android:textColor="#3B82F6"
                 android:textSize="10sp"
                 android:textStyle="bold"

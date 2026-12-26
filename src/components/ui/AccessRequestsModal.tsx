@@ -155,7 +155,7 @@ export function AccessRequestsModal({ isOpen, onClose, projectId }: AccessReques
                     <div key={req.id} className="flex flex-col sm:flex-row sm:items-center justify-between p-4 bg-muted/30 border border-border rounded-xl gap-4">
                       <div className="flex-1 min-w-0">
                         <p className="font-semibold">{req.profiles?.name || 'Usuário Sem Nome'}</p>
-                        {!req.profiles?.email?.includes('devban.local') && (
+                        {!req.profiles?.email?.includes('flowban.local') && (
                           <p className="text-sm text-muted-foreground mb-2 truncate">{req.profiles?.email}</p>
                         )}
                         {req.job_title && (

@@ -117,8 +117,8 @@ export function Sidebar({ onProjectCreated, isOpen, onClose, isProjectView = fal
         {/* Workspace Switcher / Brand Header */}
         <div className="h-32 px-4 flex items-center justify-between border-b border-transparent hover:border-border/40 transition-colors shrink-0">
           <Link to="/projects" className="flex items-center gap-2 group outline-none rounded-md px-1 py-2 hover:bg-muted/50 transition-colors w-full">
-            <img src="/logo-devban.webp" alt="DevBan" className="h-30 w-full object-contain object-left dark:hidden" />
-            <img src="/logo-branca2.png" alt="DevBan" className="h-30 w-full object-contain object-left hidden dark:block" />
+            <img src="/nome-flowban-preta.png" alt="FlowBan" className="h-30 w-full object-contain object-left dark:hidden" />
+            <img src="/nome-flowban-branca.png" alt="FlowBan" className="h-30 w-full object-contain object-left hidden dark:block" />
           </Link>
         </div>
 

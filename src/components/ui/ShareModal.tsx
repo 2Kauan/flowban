@@ -210,7 +210,7 @@ export function ShareModal({ isOpen, onClose, project, onUpdate }: ShareModalPro
                           )}
                           <div className="flex flex-col">
                             <p className="text-sm font-medium leading-none">{member.profiles.name}</p>
-                            {!member.profiles.email?.includes('devban.local') && (
+                            {!member.profiles.email?.includes('flowban.local') && (
                               <p className="text-xs text-muted-foreground mt-1 truncate max-w-[120px] sm:max-w-[180px]">{member.profiles.email}</p>
                             )}
                           </div>

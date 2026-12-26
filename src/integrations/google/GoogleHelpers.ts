@@ -1,6 +1,6 @@
 export const getGCalEventId = (cardId: string): string => {
   const cleanUuid = cardId.replace(/-/g, '').toLowerCase();
-  return `devban${cleanUuid}`;
+  return `flowban${cleanUuid}`;
 };
 
 export const mapColorToGoogleColorId = (color: string | null | undefined): string => {

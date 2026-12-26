@@ -12,7 +12,7 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<Theme>(() => {
-    const saved = localStorage.getItem('devban-theme') as Theme;
+    const saved = localStorage.getItem('flowban-theme') as Theme;
     return saved || 'system';
   });
 
@@ -22,11 +22,11 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     if (typeof document !== 'undefined' && 'startViewTransition' in document) {
       // @ts-ignore
       document.startViewTransition(() => {
-        localStorage.setItem('devban-theme', newTheme);
+        localStorage.setItem('flowban-theme', newTheme);
         setThemeState(newTheme);
       });
     } else {
-      localStorage.setItem('devban-theme', newTheme);
+      localStorage.setItem('flowban-theme', newTheme);
       setThemeState(newTheme);
     }
   };

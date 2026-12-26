@@ -1,8 +1,8 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'com.devban.app',
-  appName: 'DevBan',
+  appId: 'com.flowban.app',
+  appName: 'FlowBan',
   webDir: 'dist',
   bundledWebRuntime: false,
   plugins: {

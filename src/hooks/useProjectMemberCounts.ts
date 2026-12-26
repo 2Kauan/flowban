@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/contexts/AuthContext';
 
-const CACHE_KEY = 'devban_member_counts_';
+const CACHE_KEY = 'flowban_member_counts_';
 const CACHE_TTL = 1000 * 60 * 5;
 
 function getCachedCounts(): Record<string, number> | null {

@@ -1,4 +1,4 @@
-package com.flowkanban.app;
+package com.flowban.app;
 
 import android.appwidget.AppWidgetManager;
 import android.content.Context;
@@ -112,9 +112,9 @@ class TasksWidgetFactory implements RemoteViewsService.RemoteViewsFactory {
 
         // FillInIntent para abrir o app na tela correta do card/projeto
         Intent fillInIntent = new Intent();
-        String deepLink = "com.flowkanban.app://dashboard";
+        String deepLink = "com.flowban.app://dashboard";
         if (item.projectId != null && !item.projectId.isEmpty()) {
-            deepLink = "com.flowkanban.app://project/" + item.projectId;
+            deepLink = "com.flowban.app://project/" + item.projectId;
         }
         fillInIntent.setData(Uri.parse(deepLink));
         views.setOnClickFillInIntent(R.id.item_title, fillInIntent);

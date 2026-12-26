@@ -27,7 +27,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   // Inicialização síncrona a partir do localStorage para funcionamento OFFLINE instantâneo
   const [session, setSession] = useState<Session | null>(() => {
     try {
-      const cached = localStorage.getItem('devban_cached_session');
+      const cached = localStorage.getItem('flowban_cached_session');
       return cached ? JSON.parse(cached) : null;
     } catch {
       return null;
@@ -36,7 +36,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const [user, setUser] = useState<User | null>(() => {
     try {
-      const cached = localStorage.getItem('devban_cached_user');
+      const cached = localStorage.getItem('flowban_cached_user');
       return cached ? JSON.parse(cached) : null;
     } catch {
       return null;
@@ -45,7 +45,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const [profile, setProfile] = useState<Profile | null>(() => {
     try {
-      const cached = localStorage.getItem('devban_cached_profile');
+      const cached = localStorage.getItem('flowban_cached_profile');
       return cached ? JSON.parse(cached) : null;
     } catch {
       return null;
@@ -57,11 +57,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   // Auxiliar para atualizar cache local
   const saveAuthCache = (newSession: Session | null, newUser: User | null, newProfile?: Profile | null) => {
     try {
-      if (newSession) localStorage.setItem('devban_cached_session', JSON.stringify(newSession));
-      if (newUser) localStorage.setItem('devban_cached_user', JSON.stringify(newUser));
+      if (newSession) localStorage.setItem('flowban_cached_session', JSON.stringify(newSession));
+      if (newUser) localStorage.setItem('flowban_cached_user', JSON.stringify(newUser));
       if (newProfile !== undefined) {
-        if (newProfile) localStorage.setItem('devban_cached_profile', JSON.stringify(newProfile));
-        else localStorage.removeItem('devban_cached_profile');
+        if (newProfile) localStorage.setItem('flowban_cached_profile', JSON.stringify(newProfile));
+        else localStorage.removeItem('flowban_cached_profile');
       }
     } catch (e) {
       console.warn('Falha ao salvar cache de autenticação:', e);
@@ -70,9 +70,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const clearAuthCache = () => {
     try {
-      localStorage.removeItem('devban_cached_session');
-      localStorage.removeItem('devban_cached_user');
-      localStorage.removeItem('devban_cached_profile');
+      localStorage.removeItem('flowban_cached_session');
+      localStorage.removeItem('flowban_cached_user');
+      localStorage.removeItem('flowban_cached_profile');
     } catch (e) {
       console.warn('Falha ao limpar cache de autenticação:', e);
     }
@@ -89,7 +89,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       } else {
         // Se estiver OFFLINE e já tínhamos um usuário no cache, MANTÉM a sessão local para não jogar pro login
         const isOffline = !navigator.onLine;
-        const cachedUser = localStorage.getItem('devban_cached_user');
+        const cachedUser = localStorage.getItem('flowban_cached_user');
         
         if (isOffline && cachedUser) {
           console.log('[AuthContext] Modo Offline: Mantendo usuário logado no cache local.');
@@ -145,11 +145,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           
           const providerToken = params.get('provider_token');
           if (providerToken) {
-            localStorage.setItem('devban_gcal_token', providerToken);
+            localStorage.setItem('flowban_gcal_token', providerToken);
           }
           const providerRefreshToken = params.get('provider_refresh_token');
           if (providerRefreshToken) {
-            localStorage.setItem('devban_gcal_refresh_token', providerRefreshToken);
+            localStorage.setItem('flowban_gcal_refresh_token', providerRefreshToken);
           }
           
           if (accessToken && refreshToken) {

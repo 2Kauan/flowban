@@ -93,7 +93,7 @@ serve(async (req) => {
           email: user.email,
           cpfCnpj: cpfCnpj ? cpfCnpj.replace(/\D/g, '') : undefined,
           externalReference: user.id,
-          observations: "Cliente criado pelo DevBan"
+          observations: "Cliente criado pelo FlowBan"
         })
       });
       const customerCreate = await customerCreateRes.json();
@@ -121,7 +121,7 @@ serve(async (req) => {
       billingType: method === 'pix' ? 'PIX' : 'CREDIT_CARD',
       value: finalValue,
       dueDate: dueDate,
-      description: projectName ? `DevBan: Criação do Projeto '${projectName}'` : 'Projeto Adicional - Kanban Premium',
+      description: projectName ? `FlowBan: Criação do Projeto '${projectName}'` : 'Projeto Adicional - Kanban Premium',
       externalReference: paymentId
     };
 

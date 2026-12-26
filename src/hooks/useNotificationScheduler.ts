@@ -11,7 +11,7 @@ export function useNotificationScheduler() {
 
     const checkDeadlines = async () => {
       // Check if notifications are enabled
-      const enabled = localStorage.getItem('devban_notifications_enabled') === 'true';
+      const enabled = localStorage.getItem('flowban_notifications_enabled') === 'true';
       if (!enabled) return;
 
       try {

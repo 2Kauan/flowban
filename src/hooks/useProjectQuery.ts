@@ -122,7 +122,7 @@ export function useProjectQuery(projectId: string | undefined) {
         let columns = colsRes.data || [];
 
         try {
-          const localColSettings = JSON.parse(localStorage.getItem('devban_local_column_settings') || '{}');
+          const localColSettings = JSON.parse(localStorage.getItem('flowban_local_column_settings') || '{}');
           columns = columns.map(c => ({
             ...c,
             sort_by_category: c.sort_by_category ?? localColSettings[c.id]?.sort_by_category ?? false

@@ -39,7 +39,7 @@ export function Pricing() {
                 <span className="text-4xl font-extrabold text-foreground">Grátis</span>
                 <span className="text-muted-foreground font-medium">para sempre</span>
               </div>
-              <p className="text-muted-foreground">Ideal para testar o DevBan e começar a organizar suas ideias agora mesmo.</p>
+              <p className="text-muted-foreground">Ideal para testar o FlowBan e começar a organizar suas ideias agora mesmo.</p>
             </div>
 
             <ul className="space-y-4 mb-8 flex-1">
