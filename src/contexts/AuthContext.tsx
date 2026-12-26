@@ -136,13 +136,27 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     let appUrlListener: any;
     if (isNative) {
       appUrlListener = App.addListener('appUrlOpen', async (data: any) => {
-        const parts = data.url.split('#');
-        if (parts.length > 1) {
-          const hash = parts[1];
-          const params = new URLSearchParams(hash);
+        try {
+          const url = data.url;
+          console.log('[AuthContext] Deep link recebido:', url);
+
+          // Suporte tanto para hash (#) quanto query params (?)
+          let params: URLSearchParams;
+          if (url.includes('#')) {
+            const hash = url.split('#')[1];
+            params = new URLSearchParams(hash);
+          } else if (url.includes('?')) {
+            const query = url.split('?')[1];
+            params = new URLSearchParams(query);
+          } else {
+            console.warn('[AuthContext] Deep link sem parâmetros:', url);
+            setIsLoading(false);
+            return;
+          }
+
           const accessToken = params.get('access_token');
           const refreshToken = params.get('refresh_token');
-          
+
           const providerToken = params.get('provider_token');
           if (providerToken) {
             localStorage.setItem('flowban_gcal_token', providerToken);
@@ -151,7 +165,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           if (providerRefreshToken) {
             localStorage.setItem('flowban_gcal_refresh_token', providerRefreshToken);
           }
-          
+
           if (accessToken && refreshToken) {
             setIsLoading(true);
             const { error } = await supabase.auth.setSession({
@@ -160,9 +174,30 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             });
             if (error) {
               console.error('Erro ao definir sessão pelo deep link:', error);
+              // Fallback: tenta obter sessão atual
+              const { data: { session } } = await supabase.auth.getSession();
+              if (session) {
+                setSession(session);
+                setUser(session.user);
+                saveAuthCache(session, session.user);
+                fetchProfile(session.user.id);
+              } else {
+                setSession(null);
+                setUser(null);
+                setProfile(null);
+                clearAuthCache();
+              }
               setIsLoading(false);
+            } else {
+              console.log('[AuthContext] Sessão definida via deep link com sucesso');
             }
+          } else {
+            console.warn('[AuthContext] Deep link sem access_token/refresh_token:', url);
+            setIsLoading(false);
           }
+        } catch (err) {
+          console.error('[AuthContext] Erro ao processar deep link:', err);
+          setIsLoading(false);
         }
       });
     }
