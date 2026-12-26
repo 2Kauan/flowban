@@ -11,60 +11,24 @@ if (!supabaseUrl || !supabaseAnonKey) {
 
 const isBrowser = typeof window !== 'undefined';
 
-// Adaptador de Storage Blindado para PWA (IndexedDB + Fallback para LocalStorage)
-// Impede que celulares (especialmente iOS) apaguem a sessão ao fechar o app
+// Adaptador de Storage simplificado (LocalStorage síncrono)
+// O IndexedDB assíncrono causava race condition no fluxo OAuth:
+// o parâmetro 'state' não era gravado a tempo antes do redirecionamento
+// para o Google, resultando em 'bad_oauth_state' no callback.
 const customStorage = {
-  async getItem(key: string): Promise<string | null> {
-    if (!isBrowser) return null;
-    return new Promise((resolve) => {
-      const request = indexedDB.open('supabase-storage', 1);
-      request.onupgradeneeded = (e: any) => e.target.result.createObjectStore('keyval');
-      request.onsuccess = (e: any) => {
-        try {
-          const store = e.target.result.transaction('keyval', 'readonly').objectStore('keyval');
-          const getReq = store.get(key);
-          getReq.onsuccess = () => resolve(getReq.result || window.localStorage.getItem(key));
-          getReq.onerror = () => resolve(window.localStorage.getItem(key));
-        } catch {
-          resolve(window.localStorage.getItem(key));
-        }
-      };
-      request.onerror = () => resolve(window.localStorage.getItem(key));
-    });
+  getItem(key: string): Promise<string | null> {
+    if (!isBrowser) return Promise.resolve(null);
+    return Promise.resolve(window.localStorage.getItem(key));
   },
-  async setItem(key: string, value: string): Promise<void> {
-    if (!isBrowser) return;
-    window.localStorage.setItem(key, value); // Double safe
-    return new Promise((resolve) => {
-      const request = indexedDB.open('supabase-storage', 1);
-      request.onupgradeneeded = (e: any) => e.target.result.createObjectStore('keyval');
-      request.onsuccess = (e: any) => {
-        try {
-          const store = e.target.result.transaction('keyval', 'readwrite').objectStore('keyval');
-          store.put(value, key).onsuccess = () => resolve();
-        } catch {
-          resolve();
-        }
-      };
-      request.onerror = () => resolve();
-    });
+  setItem(key: string, value: string): Promise<void> {
+    if (!isBrowser) return Promise.resolve();
+    window.localStorage.setItem(key, value);
+    return Promise.resolve();
   },
-  async removeItem(key: string): Promise<void> {
-    if (!isBrowser) return;
+  removeItem(key: string): Promise<void> {
+    if (!isBrowser) return Promise.resolve();
     window.localStorage.removeItem(key);
-    return new Promise((resolve) => {
-      const request = indexedDB.open('supabase-storage', 1);
-      request.onupgradeneeded = (e: any) => e.target.result.createObjectStore('keyval');
-      request.onsuccess = (e: any) => {
-        try {
-          const store = e.target.result.transaction('keyval', 'readwrite').objectStore('keyval');
-          store.delete(key).onsuccess = () => resolve();
-        } catch {
-          resolve();
-        }
-      };
-      request.onerror = () => resolve();
-    });
+    return Promise.resolve();
   }
 };
 
