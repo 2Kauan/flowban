@@ -100,7 +100,7 @@ export default function Terms() {
             </h2>
             <p>
               Para dúvidas sobre estes Termos, entre em contato pelo e-mail:
-              <strong>termos@flowban.app</strong> ou use a seção de Contato no site.
+              <strong>odevban@gmail.com</strong> ou use a seção de Contato no site.
             </p>
           </section>
 

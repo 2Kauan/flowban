@@ -104,7 +104,7 @@ export default function Privacy() {
             </h2>
             <p>
               Se tiver dúvidas sobre esta Política de Privacidade, entre em contato pelo e-mail:
-              <strong>privacidade@flowban.app</strong> ou use a seção de Contato no site.
+              <strong>odevban@gmail.com</strong> ou use a seção de Contato no site.
             </p>
           </section>
 
