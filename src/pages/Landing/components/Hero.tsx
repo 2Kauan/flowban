@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Calendar } from 'lucide-react';
 import {
   DndContext,
   DragOverlay,
@@ -144,8 +144,9 @@ function CardContent({ card }: CardContentProps) {
             ? 'Média'
             : 'Baixa'}
         </span>
-        <span className="text-xs text-muted-foreground">
-          📅 {card.dueDate}
+        <span className="flex items-center gap-1 text-xs text-muted-foreground">
+          <Calendar className="w-3 h-3" />
+          {card.dueDate}
         </span>
       </div>
 
@@ -375,11 +376,15 @@ export function Hero() {
   const [isAutoMovingCardId, setIsAutoMovingCardId] = useState<string | null>(
     null,
   );
+  const [autoState, setAutoState] = useState<
+    'idle' | 'animating' | 'dragging' | 'paused'
+  >('idle');
   const [lastInteraction, setLastInteraction] = useState<number>(0);
   const [isWindowFocused, setIsWindowFocused] = useState(true);
   const [isTabVisible, setIsTabVisible] = useState(true);
 
   const autoTimerRef = useRef<number | null>(null);
+  const animationTimerRef = useRef<number | null>(null);
   const isMountedRef = useRef(true);
   const reduceMotion = useMemo(
     () =>
@@ -401,39 +406,77 @@ export function Hero() {
     [],
   );
   const { active: activeDrag } = useDndContext();
-  const isDragging = activeDrag !== null;
 
   /* --- Interação do usuário --- */
   const isUserInteracting = useMemo(() => {
     const idleTime = Date.now() - lastInteraction;
     return (
-      isDragging ||
+      autoState === 'dragging' ||
       idleTime < 4000 ||
       !isWindowFocused ||
       !isTabVisible
     );
-  }, [isDragging, lastInteraction, isWindowFocused, isTabVisible]);
+  }, [autoState, lastInteraction, isWindowFocused, isTabVisible]);
 
-  /* --- Movimento automático --- */
+  /* --- Cancelar timer automático pendente --- */
+  const cancelAutoTimer = useCallback(() => {
+    if (autoTimerRef.current !== null) {
+      window.clearTimeout(autoTimerRef.current);
+      autoTimerRef.current = null;
+    }
+    if (animationTimerRef.current !== null) {
+      window.clearTimeout(animationTimerRef.current);
+      animationTimerRef.current = null;
+    }
+  }, []);
 
+  /* --- Agendar próximo movimento automático --- */
+  const scheduleNextAutoMove = useCallback(() => {
+    if (!isMountedRef.current) return;
+    cancelAutoTimer();
+
+    if (autoState !== 'idle') return;
+    if (isUserInteracting) return;
+
+    const intervalMs = reduceMotion ? 0 : 4000;
+
+    autoTimerRef.current = window.setTimeout(() => {
+      if (!isMountedRef.current) return;
+      if (autoState !== 'idle') return;
+      if (isUserInteracting) return;
+
+      performAutoMove();
+    }, intervalMs);
+  }, [autoState, isUserInteracting, reduceMotion, cancelAutoTimer]);
+
+  /* --- Executar um único movimento automático --- */
   const performAutoMove = useCallback(() => {
     if (!isMountedRef.current) return;
+    if (autoState !== 'idle') return;
     if (isUserInteracting) return;
 
     // Encontra a primeira coluna de origem que tenha cards
     const sourceColumn = COLUMN_IDS.find((col) => columns[col].length > 0);
 
-    if (!sourceColumn) return;
+    if (!sourceColumn) {
+      // Sem cards para mover, reagendar
+      scheduleNextAutoMove();
+      return;
+    }
 
     const targetColumn = NEXT_COLUMN[sourceColumn];
     const cardToMove = columns[sourceColumn][0];
 
-    if (!cardToMove) return;
+    if (!cardToMove) {
+      scheduleNextAutoMove();
+      return;
+    }
 
+    setAutoState('animating');
     setIsAutoMovingCardId(cardToMove.id);
 
-    // Aguarda a animação de deslocamento antes de aplicar no estado
-    const timer = window.setTimeout(() => {
+    // Aguarda a animação de deslocamento (aprox. 1000ms) antes de aplicar no estado
+    animationTimerRef.current = window.setTimeout(() => {
       if (!isMountedRef.current) return;
 
       setColumns((prev) => {
@@ -453,32 +496,82 @@ export function Hero() {
       });
 
       setIsAutoMovingCardId(null);
+      setAutoState('idle');
+      animationTimerRef.current = null;
+
+      // Agenda próximo movimento após o intervalo
+      scheduleNextAutoMove();
     }, reduceMotion ? 0 : 1000);
+  }, [
+    columns,
+    autoState,
+    isUserInteracting,
+    reduceMotion,
+    scheduleNextAutoMove,
+  ]);
 
-    return () => window.clearTimeout(timer);
-  }, [columns, isUserInteracting, reduceMotion]);
-
+  /* --- Efeito principal de agendamento automático --- */
   useEffect(() => {
     if (!isMountedRef.current) return;
 
-    const intervalMs = reduceMotion ? 0 : 4000;
-
-    autoTimerRef.current = window.setInterval(() => {
-      performAutoMove();
-    }, intervalMs);
+    // Se estiver idle e não interagindo, agenda o próximo movimento
+    if (autoState === 'idle' && !isUserInteracting) {
+      scheduleNextAutoMove();
+    }
 
     return () => {
-      if (autoTimerRef.current) {
-        window.clearInterval(autoTimerRef.current);
+      cancelAutoTimer();
+    };
+  }, [autoState, isUserInteracting, scheduleNextAutoMove, cancelAutoTimer]);
+
+  /* --- Ciclo de vida: foco da janela e visibilidade da aba --- */
+  useEffect(() => {
+    isMountedRef.current = true;
+
+    const handleFocus = () => {
+      setIsWindowFocused(true);
+      setAutoState('idle');
+    };
+    const handleBlur = () => {
+      setIsWindowFocused(false);
+      setAutoState('paused');
+      cancelAutoTimer();
+    };
+    const handleVisibilityChange = () => {
+      setIsTabVisible(!document.hidden);
+      if (document.hidden) {
+        setAutoState('paused');
+        cancelAutoTimer();
+      } else {
+        setIsWindowFocused(true);
+        setAutoState('idle');
       }
     };
-  }, [performAutoMove, reduceMotion]);
+
+    window.addEventListener('focus', handleFocus);
+    window.addEventListener('blur', handleBlur);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
+    return () => {
+      isMountedRef.current = false;
+      window.removeEventListener('focus', handleFocus);
+      window.removeEventListener('blur', handleBlur);
+      document.removeEventListener(
+        'visibilitychange',
+        handleVisibilityChange,
+      );
+
+      cancelAutoTimer();
+    };
+  }, [cancelAutoTimer]);
 
   /* --- Handlers de drag and drop --- */
 
   const handleDragStart = useCallback(() => {
     setLastInteraction(Date.now());
-  }, []);
+    setAutoState('dragging');
+    cancelAutoTimer();
+  }, [cancelAutoTimer]);
 
   const handleDragEnd = useCallback(
     (event: { active: { id: unknown }; over: { id: unknown } | null }) => {
@@ -486,6 +579,7 @@ export function Hero() {
       const cardId = active.id as string;
 
       setLastInteraction(Date.now());
+      setAutoState('paused');
 
       if (!dragOver || dragOver.id === active.id) return;
 
