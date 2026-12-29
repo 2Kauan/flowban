@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useMotionValue, useSpring } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import {
   DndContext,
+  DragOverlay,
   useDndContext,
   useDraggable,
   useDroppable,
@@ -122,69 +123,16 @@ const INITIAL_CARDS: KanbanCard[] = [
 ];
 
 /* ------------------------------------------------------------------ */
-/* Subcomponente: Card                                                */
+/* Subcomponente: Conteúdo do card                                    */
 /* ------------------------------------------------------------------ */
 
-type CardProps = {
+type CardContentProps = {
   card: KanbanCard;
-  isAutoMoving: boolean;
 };
 
-function KanbanCard({ card, isAutoMoving }: CardProps) {
-  const { attributes, listeners, setNodeRef, transform } = useDraggable({
-    id: card.id,
-  });
-
-  const { active } = useDndContext();
-  const isCurrentlyDragging = active?.id === card.id;
-
-  const isDraggingOrAuto = isCurrentlyDragging || isAutoMoving;
-
+function CardContent({ card }: CardContentProps) {
   return (
-    <motion.div
-      ref={setNodeRef}
-      {...attributes}
-      {...listeners}
-      style={{
-        ...(isCurrentlyDragging
-          ? { transform: CSS.Transform.toString(transform) }
-          : {}),
-        opacity: isCurrentlyDragging ? 0.95 : 1,
-      }}
-      layout={!isCurrentlyDragging}
-      layoutId={card.id}
-      className={`
-        relative flex flex-col gap-3
-        p-5
-        rounded-2xl
-        border border-border/60
-        bg-card
-        shadow-lg
-        transition-all duration-200 ease-out
-        will-change-auto
-        ${isCurrentlyDragging
-          ? 'shadow-[0_20px_40px_-10px_rgba(0,0,0,0.30)] scale-[1.04] z-50 bg-card/95 rotate-[-1deg] border-primary/50'
-          : 'shadow-lg border-border/60'
-        }
-        ${isAutoMoving ? 'shadow-xl -translate-y-2' : ''}
-      `}
-      animate={{
-        scale: isCurrentlyDragging ? 1.04 : 1,
-        rotate: isCurrentlyDragging ? -1 : 0,
-      }}
-      transition={{
-        duration: 0.18,
-        ease: 'easeOut',
-      }}
-      whileHover={
-        !isDraggingOrAuto
-          ? { y: -4, scale: 1.02 }
-          : undefined
-      }
-      whileTap={
-        !isDraggingOrAuto ? { scale: 0.98 } : undefined
-      }
-    >
+    <div className="flex flex-col gap-3 p-5">
       {/* Prioridade + prazo */}
       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
         <span
@@ -235,7 +183,104 @@ function KanbanCard({ card, isAutoMoving }: CardProps) {
           <span>Ativo</span>
         </div>
       </div>
-    </motion.div>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Subcomponente: Card                                                */
+/* ------------------------------------------------------------------ */
+
+type CardProps = {
+  card: KanbanCard;
+  isAutoMoving: boolean;
+};
+
+function KanbanCard({ card, isAutoMoving }: CardProps) {
+  const { attributes, listeners, setNodeRef } = useDraggable({
+    id: card.id,
+  });
+
+  const { active } = useDndContext();
+  const isCurrentlyDragging = active?.id === card.id;
+
+  const isDraggingOrAuto = isCurrentlyDragging || isAutoMoving;
+
+  const baseCardClass = `
+    relative flex flex-col gap-3
+    p-5
+    rounded-2xl
+    border border-border/60
+    bg-card
+    shadow-lg
+    transition-all duration-200 ease-out
+    will-change-auto
+    ${isAutoMoving ? 'shadow-xl -translate-y-2' : ''}
+  `;
+
+  const overlayCardClass = `
+    p-5
+    rounded-2xl
+    border border-primary/50
+    bg-card/95
+    shadow-[0_20px_40px_-10px_rgba(0,0,0,0.30)]
+    z-50
+    w-full
+    max-w-[460px]
+  `;
+
+  return (
+    <>
+      {/* Card original no quadro */}
+      <motion.div
+        ref={setNodeRef}
+        {...attributes}
+        {...listeners}
+        style={{
+          opacity: isCurrentlyDragging ? 0 : 1,
+          pointerEvents: isCurrentlyDragging ? 'none' : 'auto',
+        }}
+        layout
+        layoutId={card.id}
+        className={baseCardClass}
+        animate={{
+          scale: isAutoMoving ? 1.02 : 1,
+        }}
+        transition={{
+          duration: 0.18,
+          ease: 'easeOut',
+        }}
+        whileHover={
+          !isDraggingOrAuto
+            ? { y: -4, scale: 1.02 }
+            : undefined
+        }
+        whileTap={
+          !isDraggingOrAuto ? { scale: 0.98 } : undefined
+        }
+      >
+        <CardContent card={card} />
+      </motion.div>
+
+      {/* DragOverlay: representação flutuante que acompanha o ponteiro */}
+      {isCurrentlyDragging && (
+        <DragOverlay>
+          <motion.div
+            animate={{
+              scale: 1.04,
+              rotate: -1,
+            }}
+            transition={{
+              duration: 0.18,
+              ease: 'easeOut',
+            }}
+            className={overlayCardClass}
+          >
+            <CardContent card={card} />
+          </motion.div>
+        </DragOverlay>
+      )}
+    </>
   );
 }
 
@@ -345,7 +390,14 @@ export function Hero() {
 
   /* --- dnd-kit: sensores e contexto --- */
   const sensors: SensorDescriptor<PointerSensorOptions>[] = useMemo(
-    () => [{ sensor: PointerSensor, options: {} }],
+    () => [
+      {
+        sensor: PointerSensor,
+        options: {
+          activationConstraint: { distance: 8 },
+        },
+      },
+    ],
     [],
   );
   const { active: activeDrag } = useDndContext();
