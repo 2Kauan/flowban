@@ -405,8 +405,6 @@ export function Hero() {
     ],
     [],
   );
-  const { active: activeDrag } = useDndContext();
-
   /* --- Interação do usuário --- */
   const isUserInteracting = useMemo(() => {
     const idleTime = Date.now() - lastInteraction;
