@@ -688,6 +688,16 @@ export function Hero() {
           </Link>
         </motion.div>
 
+        {/* Convite para testar o Kanban */}
+        <motion.p
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.35 }}
+          className="mb-6 text-sm md:text-base text-muted-foreground"
+        >
+          Teste o Kanban abaixo: clique e arraste os cards entre as colunas.
+        </motion.p>
+
         {/* Mockup */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
