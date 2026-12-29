@@ -204,7 +204,7 @@ export default function SharedProject() {
   if (!user) {
     return (
       <div className="fixed inset-0 bg-background/95 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-        <div className="bg-card border border-border shadow-2xl rounded-2xl p-6 w-full max-w-md">
+        <div className="bg-card border border-border shadow-lg rounded-2xl p-6 w-full max-w-md">
           <h2 className="text-xl font-bold mb-2">Acesso ao Projeto</h2>
           <p className="text-sm text-muted-foreground mb-6">
             Informe seu nome e cargo para acessar este quadro. Você será listado como responsável pelas tarefas que assumir.

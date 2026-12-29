@@ -169,11 +169,11 @@ export function AIUploader({ onGenerate }: AIUploaderProps) {
                   exit={{ opacity: 0, scale: 0.8 }}
                   className="flex items-center gap-2 bg-background border border-border rounded-lg px-3 py-2 text-sm shadow-sm"
                 >
-                  {file.type.startsWith('image/') ? <ImageIcon size={14} className="text-blue-500" /> : <FileText size={14} className="text-red-500" />}
+                  {file.type.startsWith('image/') ? <ImageIcon size={14} className="text-primary" /> : <FileText size={14} className="text-destructive" />}
                   <span className="max-w-[120px] truncate font-medium">{file.name}</span>
                   <button 
                     onClick={() => removeFile(idx)}
-                    className="text-muted-foreground hover:text-red-500 ml-1"
+                    className="text-muted-foreground hover:text-destructive ml-1"
                   >
                     &times;
                   </button>

@@ -278,7 +278,7 @@ export default function ProjectTeam() {
       {teamInsights && teamInsights.list.length > 0 && (
         <div className="mb-8">
           <h2 className="text-xl font-bold tracking-tight text-foreground flex items-center gap-2 mb-4">
-            <Lightbulb className="text-yellow-500" size={20} />
+            <Lightbulb className="text-warning" size={20} />
             Desempenho da Equipe
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -299,25 +299,25 @@ export default function ProjectTeam() {
                 insightText = 'Sobrecarga';
               } else if (teamInsights.mostProductive?.user_id === insight.user_id) {
                 Icon = Rocket;
-                iconColorBg = 'bg-blue-500/10';
-                iconColorText = 'text-blue-500';
+                iconColorBg = 'bg-primary/10';
+                iconColorText = 'text-primary';
                 insightText = 'Mais produtivo';
               } else if (teamInsights.biggestCreator?.user_id === insight.user_id) {
                 Icon = Lightbulb;
-                iconColorBg = 'bg-yellow-500/10';
-                iconColorText = 'text-yellow-500';
+                iconColorBg = 'bg-warning/10';
+                iconColorText = 'text-warning';
                 insightText = 'Criou mais cards';
               } else if (teamInsights.fastest?.user_id === insight.user_id) {
                 Icon = Activity;
-                iconColorBg = 'bg-green-500/10';
-                iconColorText = 'text-green-500';
+                iconColorBg = 'bg-success/10';
+                iconColorText = 'text-success';
                 insightText = 'Velocidade alta';
               }
 
               const clampValue = Math.min(Math.max(insight.gaugeValue, 0), 100);
-              let progressBarColor = "bg-green-500";
+              let progressBarColor = "bg-success";
               if (isWarning || clampValue < 40) progressBarColor = "bg-destructive";
-              else if (clampValue >= 40 && clampValue <= 70) progressBarColor = "bg-yellow-500";
+              else if (clampValue >= 40 && clampValue <= 70) progressBarColor = "bg-warning";
               
               // Se não tiver tarefas, deixa a barra cinza
               if (insight.activeCount === 0 && insight.completedCount === 0) {
@@ -439,7 +439,7 @@ export default function ProjectTeam() {
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
                         <div className="flex-shrink-0 h-10 w-10 relative group cursor-pointer" onClick={() => setSelectedProfileId(member.user_id)}>
-                          <div className="absolute inset-0 bg-black/40 rounded-full opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                          <div className="absolute inset-0 bg-muted/60 rounded-full opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                             <span className="text-white text-[10px] font-medium leading-tight text-center">Ver Perfil</span>
                           </div>
                           <div className="w-full h-full rounded-full bg-primary/10 border border-primary/20 overflow-hidden flex items-center justify-center shrink-0 text-primary font-bold">

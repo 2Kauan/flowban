@@ -62,20 +62,16 @@ export default function ResetPassword() {
   return (
     <div className="min-h-screen w-full flex items-center justify-center bg-muted/20 relative overflow-hidden p-4">
       {/* Background decorations */}
-      <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/20 rounded-full blur-[100px]" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-secondary/20 rounded-full blur-[100px]" />
-      </div>
 
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="w-full max-w-md bg-background rounded-2xl shadow-xl border border-border/50 p-8 relative z-10"
+        className="w-full max-w-md bg-background rounded-2xl shadow-lg border border-border/50 p-8 relative z-10"
       >
         <div className="text-center mb-8">
           <Link to="/" className="inline-flex items-center justify-center gap-2 mb-6">
-            <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center shadow-lg shadow-primary/20">
+            <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center shadow-sm">
               <span className="text-primary-foreground font-bold text-xl">D</span>
             </div>
             <span className="font-bold text-2xl tracking-tight text-foreground">FlowBan</span>

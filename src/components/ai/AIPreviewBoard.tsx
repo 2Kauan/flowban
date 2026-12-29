@@ -174,8 +174,8 @@ export function AIPreviewBoard({ board: initialBoard, projectId, onCancel }: AIP
                 // Configuração das cores de Prioridade
                 const priorityColors: Record<string, string> = {
                   low: 'text-muted-foreground',
-                  medium: 'text-blue-500',
-                  high: 'text-amber-500',
+                  medium: 'text-primary',
+                  high: 'text-warning',
                   urgent: 'text-destructive',
                 };
                 const priorityKey = task.priority || 'medium';
@@ -199,8 +199,8 @@ export function AIPreviewBoard({ board: initialBoard, projectId, onCancel }: AIP
                   {/* Left Column Color / Priority Indicator */}
                   <div className={`absolute left-0 top-4 bottom-4 w-1 rounded-r-md ${
                     task.priority === 'urgent' ? 'bg-destructive' :
-                    task.priority === 'high' ? 'bg-amber-500' : 
-                    task.priority === 'medium' ? 'bg-blue-500' : 'bg-muted'
+                    task.priority === 'high' ? 'bg-warning' : 
+                    task.priority === 'medium' ? 'bg-primary' : 'bg-muted'
                   }`} />
                   
                   <input 
@@ -283,7 +283,7 @@ export function AIPreviewBoard({ board: initialBoard, projectId, onCancel }: AIP
                         <div className="space-y-2">
                           <div className="flex items-center justify-between">
                             <span className="text-[11px] font-bold text-foreground flex items-center gap-1">
-                              <ListTree size={12} className="text-amber-500" />
+                              <ListTree size={12} className="text-warning" />
                               Sub-tarefas (Cards Filhos)
                             </span>
                             <button

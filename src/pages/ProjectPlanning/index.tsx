@@ -14,8 +14,8 @@ import type { KanbanCardType } from '@/types/kanban';
 import { supabase } from '@/lib/supabase';
 import { toast } from 'sonner';
 import { getFriendlyErrorMessage } from '@/utils/errorMessages';
-import { syncCardToGoogleCalendar, deleteGoogleCalendarEvent, syncGoogleCalendarToDevban } from '@/services/google/calendar';
-import { syncGoogleTasksToDevban } from '@/services/google/tasks';
+import { syncCardToGoogleCalendar, deleteGoogleCalendarEvent, syncGoogleCalendarToFlowBan } from '@/services/google/calendar';
+import { syncGoogleTasksToFlowBan } from '@/services/google/tasks';
 import { addDays, subDays } from 'date-fns';
 import { useEffect } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
@@ -26,8 +26,8 @@ export default function ProjectPlanning() {
   const { data, isLoading, refetch, setOptimisticCards } = useProjectQuery(id);
 
   useEffect(() => {
-    syncGoogleCalendarToDevban();
-    syncGoogleTasksToDevban();
+    syncGoogleCalendarToFlowBan();
+    syncGoogleTasksToFlowBan();
   }, []);
   const [highlightedCardId, setHighlightedCardId] = useState<string | null>(null);
   
@@ -249,7 +249,7 @@ export default function ProjectPlanning() {
             {/* Próximas Tarefas */}
             <div>
               <h3 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-blue-500" />
+                <span className="w-2 h-2 rounded-full bg-primary" />
                 Próximas Tarefas ({upcomingCards.length})
               </h3>
               <div className="flex flex-col gap-2 max-h-[300px] overflow-y-auto custom-scrollbar pr-1">
@@ -304,12 +304,12 @@ export default function ProjectPlanning() {
                           e.dataTransfer.setData('text/plain', c.id);
                           e.dataTransfer.effectAllowed = 'move';
                         }}
-                        className="text-left bg-red-500/10 border border-red-500/20 p-3 rounded-lg hover:border-red-500/40 transition-colors group cursor-grab active:cursor-grabbing"
+                        className="text-left bg-destructive/10 border border-destructive/20 p-3 rounded-lg hover:border-destructive/40 transition-colors group cursor-grab active:cursor-grabbing"
                       >
-                        <div className="text-sm font-medium truncate text-red-700 dark:text-red-400 mb-1">{c.title}</div>
-                        <div className="flex justify-between items-center text-xs text-red-600/70 dark:text-red-400/70 mt-2">
+                        <div className="text-sm font-medium truncate text-destructive mb-1">{c.title}</div>
+                        <div className="flex justify-between items-center text-xs text-destructive/70 mt-2">
                           <span>{pad(dateObj.getDate())}/{pad(dateObj.getMonth()+1)} - {pad(dateObj.getHours())}:{pad(dateObj.getMinutes())}</span>
-                          <span className="px-1.5 py-0.5 bg-red-500/10 rounded truncate max-w-[100px]">{columns.find(col => col.id === c.column_id)?.title}</span>
+                          <span className="px-1.5 py-0.5 bg-destructive/10 rounded truncate max-w-[100px]">{columns.find(col => col.id === c.column_id)?.title}</span>
                         </div>
                       </button>
                     )

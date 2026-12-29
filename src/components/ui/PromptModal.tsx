@@ -26,7 +26,7 @@ export function PromptModal({ isOpen, title, placeholder, onClose, onSubmit }: P
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="absolute inset-0 bg-black/60"
+            className="absolute inset-0 bg-background/80 backdrop-blur-sm"
             onClick={onClose}
           />
           <motion.div 
@@ -34,7 +34,7 @@ export function PromptModal({ isOpen, title, placeholder, onClose, onSubmit }: P
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
             transition={{ type: "spring", damping: 25, stiffness: 300 }}
-            className="bg-card w-full max-w-sm rounded-2xl shadow-[0_0_40px_rgba(0,0,0,0.15)] border border-border overflow-hidden relative z-10"
+            className="bg-card w-full max-w-sm rounded-2xl shadow-lg border border-border overflow-hidden relative z-10"
           >
             <div className="flex justify-between items-center p-5 border-b border-border/50">
               <h2 className="text-lg font-bold text-foreground">
@@ -61,7 +61,7 @@ export function PromptModal({ isOpen, title, placeholder, onClose, onSubmit }: P
                 <button 
                   type="submit" 
                   disabled={!value.trim()}
-                  className="px-5 py-2 bg-primary text-primary-foreground rounded-xl hover:bg-primary-hover shadow-md transition-all font-bold text-sm active:scale-95 disabled:opacity-50"
+                  className="px-5 py-2 bg-primary text-primary-foreground rounded-xl hover:bg-primary/90 shadow-md transition-all font-bold text-sm active:scale-95 disabled:opacity-50"
                 >
                   Confirmar
                 </button>

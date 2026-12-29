@@ -44,14 +44,14 @@ export function ImageCropModal({ isOpen, onClose, imageSrc, onCropCompleteAction
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="absolute inset-0 bg-black/80"
+            className="absolute inset-0 bg-background/80 backdrop-blur-sm"
             onClick={onClose}
           />
           <motion.div 
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
-            className="bg-card w-full max-w-lg rounded-2xl shadow-2xl border border-border overflow-hidden flex flex-col relative z-10"
+            className="bg-card w-full max-w-lg rounded-2xl shadow-lg border border-border overflow-hidden flex flex-col relative z-10"
           >
             <div className="flex justify-between items-center p-4 border-b border-border bg-muted/10">
               <h3 className="font-bold text-lg">Ajustar Imagem</h3>
@@ -60,7 +60,7 @@ export function ImageCropModal({ isOpen, onClose, imageSrc, onCropCompleteAction
               </button>
             </div>
             
-            <div className="relative w-full h-[400px] bg-black/10">
+            <div className="relative w-full h-[400px] bg-muted/10">
               <Cropper
                 image={imageSrc}
                 crop={crop}
@@ -100,7 +100,7 @@ export function ImageCropModal({ isOpen, onClose, imageSrc, onCropCompleteAction
                 <button
                   onClick={handleSave}
                   disabled={isProcessing}
-                  className="px-4 py-2 bg-primary text-primary-foreground rounded-lg font-medium hover:bg-primary-hover transition-colors flex items-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
+                  className="px-4 py-2 bg-primary text-primary-foreground rounded-lg font-medium hover:bg-primary/90 transition-colors flex items-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
                 >
                   {isProcessing ? <Loader2 size={16} className="animate-spin" /> : <Check size={16} />}
                   Salvar

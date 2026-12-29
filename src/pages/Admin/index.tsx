@@ -75,7 +75,7 @@ export default function Admin() {
       {/* Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
         <div className="bg-card p-6 rounded-2xl border border-border shadow-sm flex items-center gap-4">
-          <div className="w-14 h-14 bg-blue-500/10 rounded-full flex items-center justify-center text-blue-600">
+          <div className="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center text-primary">
             <Users size={28} />
           </div>
           <div>
@@ -85,7 +85,7 @@ export default function Admin() {
         </div>
         
         <div className="bg-card p-6 rounded-2xl border border-border shadow-sm flex items-center gap-4">
-          <div className="w-14 h-14 bg-purple-500/10 rounded-full flex items-center justify-center text-purple-600">
+          <div className="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center text-primary">
             <LayoutTemplate size={28} />
           </div>
           <div>
@@ -95,7 +95,7 @@ export default function Admin() {
         </div>
 
         <div className="bg-card p-6 rounded-2xl border border-border shadow-sm flex items-center gap-4">
-          <div className="w-14 h-14 bg-green-500/10 rounded-full flex items-center justify-center text-green-600">
+          <div className="w-14 h-14 bg-success/10 rounded-full flex items-center justify-center text-success">
             <CreditCard size={28} />
           </div>
           <div>
@@ -158,9 +158,9 @@ export default function Admin() {
                     </td>
                     <td className="px-6 py-4">
                       <span className={`px-2.5 py-1 rounded-full text-xs font-medium ${
-                        payment.status === 'confirmed' ? 'bg-green-500/10 text-green-600' :
-                        payment.status === 'pending' ? 'bg-amber-500/10 text-amber-600' :
-                        'bg-red-500/10 text-red-600'
+                        payment.status === 'confirmed' ? 'bg-success/10 text-success' :
+                        payment.status === 'pending' ? 'bg-warning/10 text-warning' :
+                        'bg-destructive/10 text-destructive'
                       }`}>
                         {payment.status === 'confirmed' ? 'Confirmado' : payment.status === 'pending' ? 'Pendente' : 'Falhou'}
                       </span>

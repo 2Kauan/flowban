@@ -10,7 +10,7 @@ export default function Terms() {
         <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-secondary/10 rounded-full blur-[100px]" />
       </div>
 
-      <div className="w-full max-w-3xl bg-background rounded-3xl shadow-2xl border border-border/50 p-8 sm:p-12 relative z-10 flex flex-col">
+      <div className="w-full max-w-3xl bg-background rounded-3xl shadow-lg border border-border/50 p-8 sm:p-12 relative z-10 flex flex-col">
         <div className="text-center mb-10">
           <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-primary/10 text-primary mb-4">
             <FileText size={24} />
@@ -100,7 +100,7 @@ export default function Terms() {
             </h2>
             <p>
               Para dúvidas sobre estes Termos, entre em contato pelo e-mail:
-              <strong>odevban@gmail.com</strong> ou use a seção de Contato no site.
+              <strong>oflowban@gmail.com</strong> ou use a seção de Contato no site.
             </p>
           </section>
 

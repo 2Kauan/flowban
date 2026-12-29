@@ -121,14 +121,14 @@ export function AccessRequestsModal({ isOpen, onClose, projectId }: AccessReques
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/40 backdrop-blur-sm z-[60]"
+            className="fixed inset-0 bg-background/80 backdrop-blur-sm z-[60]"
             onClick={onClose}
           />
           <motion.div
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[95%] max-w-lg bg-card rounded-2xl shadow-2xl z-[70] overflow-hidden border border-border"
+            className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[95%] max-w-lg bg-card rounded-2xl shadow-lg z-[70] overflow-hidden border border-border"
           >
             <div className="p-6 border-b border-border flex items-center justify-between">
               <h2 className="text-xl font-bold">Solicitações de Acesso</h2>
@@ -179,7 +179,7 @@ export function AccessRequestsModal({ isOpen, onClose, projectId }: AccessReques
                         <button
                           onClick={() => handleAction(req.id, req.user_id, 'approved')}
                           disabled={processingId === req.id}
-                          className="flex items-center justify-center p-2 bg-green-500/10 text-green-500 hover:bg-green-500 hover:text-white rounded-lg transition-colors disabled:opacity-50"
+                          className="flex items-center justify-center p-2 bg-success/10 text-success hover:bg-success hover:text-white rounded-lg transition-colors disabled:opacity-50"
                           title="Aceitar"
                         >
                           {processingId === req.id ? <Loader2 size={18} className="animate-spin" /> : <Check size={18} />}
@@ -187,7 +187,7 @@ export function AccessRequestsModal({ isOpen, onClose, projectId }: AccessReques
                         <button
                           onClick={() => handleAction(req.id, req.user_id, 'rejected')}
                           disabled={processingId === req.id}
-                          className="flex items-center justify-center p-2 bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white rounded-lg transition-colors disabled:opacity-50"
+                          className="flex items-center justify-center p-2 bg-destructive/10 text-destructive hover:bg-destructive hover:text-white rounded-lg transition-colors disabled:opacity-50"
                           title="Recusar"
                         >
                           {processingId === req.id ? <Loader2 size={18} className="animate-spin" /> : <X size={18} />}

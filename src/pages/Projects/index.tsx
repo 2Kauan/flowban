@@ -64,7 +64,7 @@ function ProjectCard({ project, onDelete, onComplete, memberCount = 1 }: { proje
         <div className="flex gap-1 relative action-btn" ref={menuRef}>
           <button 
             onClick={(e) => { e.preventDefault(); e.stopPropagation(); toggleFavorite(project.id); }}
-            className={`p-1.5 rounded-md hover:bg-muted transition-colors ${isFavorite ? 'text-yellow-500' : 'text-muted-foreground hover:text-yellow-500'}`}
+            className={`p-1.5 rounded-md hover:bg-muted transition-colors ${isFavorite ? 'text-warning' : 'text-muted-foreground hover:text-warning'}`}
             title={isFavorite ? "Remover dos favoritos" : "Adicionar aos favoritos"}
           >
             <Star size={16} fill={isFavorite ? "currentColor" : "none"} />
@@ -233,7 +233,7 @@ export default function Projects() {
               onClick={() => setFilter('favorites')} 
               className={`px-4 py-1.5 text-sm font-medium rounded-md transition-all flex items-center gap-2 cursor-pointer ${filter === 'favorites' ? 'bg-background shadow-sm text-foreground' : 'text-muted-foreground hover:text-foreground'}`}
             >
-              <Star size={14} className={filter === 'favorites' ? "text-yellow-500 fill-yellow-500" : ""} />
+              <Star size={14} className={filter === 'favorites' ? "text-warning" : ""} />
               Favoritos
             </button>
             <button 

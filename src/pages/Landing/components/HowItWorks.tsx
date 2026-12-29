@@ -49,8 +49,6 @@ export function HowItWorks() {
         </motion.div>
 
         <div className="flex flex-col md:flex-row items-start justify-between relative">
-          {/* Connecting Line */}
-          <div className="hidden md:block absolute top-8 left-[10%] right-[10%] h-0.5 bg-gradient-to-r from-primary/10 via-primary/50 to-primary/10 -z-10" />
 
           {steps.map((step, idx) => (
             <motion.div

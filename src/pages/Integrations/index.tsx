@@ -181,9 +181,9 @@ export default function Integrations() {
       id: 'google_calendar',
       name: 'Google Calendar',
       category: 'google',
-      description: 'Sincronize prazos e cartões do Devban no seu Google Calendar.',
-      iconBg: 'bg-blue-500/10 border-blue-500/20',
-      iconColor: 'text-blue-500',
+      description: 'Sincronize prazos e cartões do FlowBan no seu Google Calendar.',
+      iconBg: 'bg-primary/10 border-primary/20',
+      iconColor: 'text-primary',
       brandSvg: (
         <div className="w-full h-full overflow-hidden p-0.5 flex items-center justify-center">
           <img src="/google-calendar--v1.webp" alt="Google Calendar" className="w-full h-full object-contain" />
@@ -198,9 +198,9 @@ export default function Integrations() {
       id: 'google_tasks',
       name: 'Google Tasks',
       category: 'google',
-      description: 'Sincronize prazos e cartões do Devban no seu Google Tasks.',
-      iconBg: 'bg-blue-500/10 border-blue-500/20',
-      iconColor: 'text-blue-500',
+      description: 'Sincronize prazos e cartões do FlowBan no seu Google Tasks.',
+      iconBg: 'bg-primary/10 border-primary/20',
+      iconColor: 'text-primary',
       brandSvg: (
         <div className="w-full h-full overflow-hidden p-0.5 flex items-center justify-center">
           <img src="/Google_Tasks_2021.svg.webp" alt="Google Tasks" className="w-full h-full object-contain" />
@@ -234,7 +234,7 @@ export default function Integrations() {
                 Central de Integrações
               </h1>
               <p className="text-muted-foreground mt-1">
-                Conecte o Devban aos seus apps favoritos para otimizar seu fluxo de trabalho.
+                Conecte o FlowBan aos seus apps favoritos para otimizar seu fluxo de trabalho.
               </p>
             </div>
           </div>
@@ -255,7 +255,7 @@ export default function Integrations() {
                 >
                   <div>
                     {app.isComingSoon && (
-                      <span className="absolute top-4 right-4 bg-amber-500/10 text-amber-500 border border-amber-500/20 text-[10px] font-bold px-2.5 py-0.5 rounded-full">
+                      <span className="absolute top-4 right-4 bg-warning/10 text-warning border border-warning/20 text-[10px] font-bold px-2.5 py-0.5 rounded-full">
                         Em breve
                       </span>
                     )}
@@ -337,7 +337,7 @@ export default function Integrations() {
               initial={{ opacity: 0, scale: 0.95, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
-              className="relative w-full max-w-lg bg-card border border-border shadow-2xl rounded-3xl p-6 sm:p-8 z-50 space-y-6 overflow-hidden max-h-[90vh] overflow-y-auto custom-scrollbar"
+              className="relative w-full max-w-lg bg-card border border-border shadow-lg rounded-3xl p-6 sm:p-8 z-50 space-y-6 overflow-hidden max-h-[90vh] overflow-y-auto custom-scrollbar"
             >
               <div className="flex items-start justify-between">
                 <div>
@@ -373,7 +373,7 @@ export default function Integrations() {
               </div>
 
               <div className="space-y-4 text-center">
-                <div className="w-16 h-16 rounded-2xl bg-blue-500/10 text-blue-500 border border-blue-500/20 flex items-center justify-center mx-auto overflow-hidden p-2">
+                <div className="w-16 h-16 rounded-2xl bg-primary/10 text-primary border border-primary/20 flex items-center justify-center mx-auto overflow-hidden p-2">
                   {list.find(a => a.id === selectedModalApp)?.brandSvg}
                 </div>
                 <div className="space-y-1">
@@ -382,12 +382,12 @@ export default function Integrations() {
                 </div>
 
                 {/* Manual de Bypass de Tela de Segurança do Google */}
-                <div className="bg-amber-500/10 border border-amber-500/20 rounded-2xl p-4 text-left space-y-2">
-                  <div className="text-xs font-bold text-amber-500 flex items-center gap-1.5">
+                <div className="bg-warning/10 border border-warning/20 rounded-2xl p-4 text-left space-y-2">
+                  <div className="text-xs font-bold text-warning flex items-center gap-1.5">
                     ⚠️ Passo a Passo de Liberação (Segurança Google)
                   </div>
                   <p className="text-[11px] text-muted-foreground leading-relaxed">
-                    Como o aplicativo está em fase de homologação no Google, ao conectar você verá uma tela vermelha de aviso. Para liberar o acesso do Supabase/Devban:
+                    Como o aplicativo está em fase de homologação no Google, ao conectar você verá uma tela vermelha de aviso. Para liberar o acesso do Supabase/FlowBan:
                   </p>
                   <ol className="list-decimal list-inside text-[11px] text-muted-foreground space-y-1">
                     <li>Na tela de aviso, clique no link <strong>"Configurações Avançadas"</strong> (ou "Advanced" / "Mostrar Avançado").</li>
@@ -400,7 +400,7 @@ export default function Integrations() {
                   <button
                     onClick={forceReauthorize}
                     disabled={connectingId === 'google_calendar'}
-                    className="w-full py-2.5 bg-amber-500 hover:bg-amber-600 text-white rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+                    className="w-full py-2.5 bg-warning hover:bg-warning/90 text-white rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer"
                   >
                     {connectingId === 'google_calendar' ? (
                       <RefreshCw className="animate-spin" size={14} />

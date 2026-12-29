@@ -32,7 +32,7 @@ export class ErrorBoundary extends Component<Props, State> {
           <p className="text-muted-foreground mb-4 text-center max-w-md">
             Ocorreu um erro inesperado. Tente recarregar a página.
           </p>
-          <pre className="text-sm text-red-500 mb-4 max-w-lg text-center bg-muted/50 p-4 rounded-lg overflow-auto">
+          <pre className="text-sm text-destructive mb-4 max-w-lg text-center bg-muted/50 p-4 rounded-lg overflow-auto">
             {this.state.error?.message}
           </pre>
           <button

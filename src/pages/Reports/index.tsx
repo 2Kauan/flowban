@@ -138,10 +138,10 @@ export default function Reports() {
   }, [user, fetchReports]);
 
   const statCards: { title: string; value: number; icon: any; color: string; bg: string; modalId: ModalType }[] = [
-    { title: 'Projetos Ativos', value: stats.totalProjects, icon: Layers, color: 'text-blue-500', bg: 'bg-blue-500/10', modalId: 'projects' },
-    { title: 'Total de Cartões', value: stats.totalCards, icon: CheckSquare, color: 'text-green-500', bg: 'bg-green-500/10', modalId: 'cards' },
-    { title: 'Atividades (30 dias)', value: stats.recentActivities, icon: TrendingUp, color: 'text-purple-500', bg: 'bg-purple-500/10', modalId: 'activities' },
-    { title: 'Membros Envolvidos', value: stats.activeMembers, icon: Users, color: 'text-amber-500', bg: 'bg-amber-500/10', modalId: 'members' },
+    { title: 'Projetos Ativos', value: stats.totalProjects, icon: Layers, color: 'text-primary', bg: 'bg-primary/10', modalId: 'projects' },
+    { title: 'Total de Cartões', value: stats.totalCards, icon: CheckSquare, color: 'text-success', bg: 'bg-success/10', modalId: 'cards' },
+    { title: 'Atividades (30 dias)', value: stats.recentActivities, icon: TrendingUp, color: 'text-primary', bg: 'bg-primary/10', modalId: 'activities' },
+    { title: 'Membros Envolvidos', value: stats.activeMembers, icon: Users, color: 'text-warning', bg: 'bg-warning/10', modalId: 'members' },
   ];
 
   return (
@@ -235,21 +235,21 @@ export default function Reports() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+                  className="absolute inset-0 bg-background/80 backdrop-blur-sm"
                   onClick={() => setActiveModal(null)}
                 />
                 <motion.div
                   initial={{ opacity: 0, scale: 0.95, y: 20 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                  className="relative w-full max-w-2xl bg-card border border-border shadow-2xl rounded-2xl overflow-hidden flex flex-col max-h-[85vh]"
+                  className="relative w-full max-w-2xl bg-card border border-border shadow-lg rounded-2xl overflow-hidden flex flex-col max-h-[85vh]"
                 >
                   <div className="flex items-center justify-between p-6 border-b border-border/60 bg-muted/30">
                     <h2 className="text-xl font-bold flex items-center gap-2">
-                      {activeModal === 'projects' && <><Layers className="text-blue-500" /> Projetos Ativos</>}
-                      {activeModal === 'cards' && <><CheckSquare className="text-green-500" /> Distribuição de Cartões</>}
-                      {activeModal === 'activities' && <><TrendingUp className="text-purple-500" /> Atividades Recentes</>}
-                      {activeModal === 'members' && <><Users className="text-amber-500" /> Membros Envolvidos</>}
+                      {activeModal === 'projects' && <><Layers className="text-primary" /> Projetos Ativos</>}
+                      {activeModal === 'cards' && <><CheckSquare className="text-success" /> Distribuição de Cartões</>}
+                      {activeModal === 'activities' && <><TrendingUp className="text-primary" /> Atividades Recentes</>}
+                      {activeModal === 'members' && <><Users className="text-warning" /> Membros Envolvidos</>}
                     </h2>
                     <button onClick={() => setActiveModal(null)} className="p-2 text-muted-foreground hover:bg-muted rounded-lg transition-colors">
                       <X size={20} />
@@ -360,7 +360,7 @@ export default function Reports() {
                               {member.avatar_url ? (
                                 <img src={member.avatar_url} alt={member.name || ''} className="w-12 h-12 rounded-full object-cover shadow-sm" />
                               ) : (
-                                <div className="w-12 h-12 rounded-full bg-amber-500/20 text-amber-600 flex items-center justify-center text-lg font-bold shadow-sm">
+                                <div className="w-12 h-12 rounded-full bg-warning/20 text-warning flex items-center justify-center text-lg font-bold shadow-sm">
                                   {(member.name || member.email).charAt(0).toUpperCase()}
                                 </div>
                               )}

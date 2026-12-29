@@ -66,7 +66,7 @@ export default function ShareTarget() {
   return (
     <div className="flex-1 min-h-screen flex flex-col items-center justify-center bg-background p-6 text-center">
       <div className="relative mb-6">
-        <div className="w-20 h-20 rounded-3xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shadow-xl animate-pulse">
+        <div className="w-20 h-20 rounded-3xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shadow-lg animate-pulse">
           <Sparkles size={36} />
         </div>
       </div>

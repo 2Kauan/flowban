@@ -112,7 +112,7 @@ export function Sidebar({ onProjectCreated, isOpen, onClose, isProjectView = fal
         )}
       </AnimatePresence>
       
-      <aside className={`fixed inset-y-0 left-0 z-50 w-[260px] h-full border-r border-border/40 bg-background flex flex-col transition-transform duration-300 ease-in-out ${isProjectView ? (isOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full') : `md:relative md:translate-x-0 ${isOpen ? 'translate-x-0' : '-translate-x-full'}`}`}>
+      <aside className={`fixed inset-y-0 left-0 z-50 w-[260px] h-full border-r border-border/40 bg-background flex flex-col transition-transform duration-300 ease-in-out ${isProjectView ? (isOpen ? 'translate-x-0 shadow-lg' : '-translate-x-full') : `md:relative md:translate-x-0 ${isOpen ? 'translate-x-0' : '-translate-x-full'}`}`}>
         
         {/* Workspace Switcher / Brand Header */}
         <div className="h-32 px-4 flex items-center justify-between border-b border-transparent hover:border-border/40 transition-colors shrink-0">
@@ -201,7 +201,7 @@ export function Sidebar({ onProjectCreated, isOpen, onClose, isProjectView = fal
             Configurações
           </Link>
           {profile?.role === 'admin' && (
-            <Link to="/admin" className={`flex items-center gap-3 px-3 py-3 rounded-md text-sm transition-colors ${isActive('/admin') ? 'bg-destructive/10 text-destructive font-medium' : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground font-medium'}`}>
+            <Link to="/admin" className={`flex items-center gap-3 px-3 py-3 rounded-md text-sm transition-colors ${isActive('/admin') ? 'bg-destructive/10 text-destructive font-medium' : 'text-muted-foreground hover:bg-surface-hover hover:text-foreground font-medium'}`}>
               <ShieldAlert className="h-4 w-4" />
               Painel Admin
             </Link>
@@ -212,7 +212,7 @@ export function Sidebar({ onProjectCreated, isOpen, onClose, isProjectView = fal
               onClose();
               window.location.href = '/login';
             }}
-            className="w-full flex items-center gap-3 px-3 py-3 rounded-md text-sm transition-colors text-red-500 hover:bg-red-500/10 font-medium"
+            className="w-full flex items-center gap-3 px-3 py-3 rounded-md text-sm transition-colors text-destructive hover:bg-destructive/10 font-medium"
           >
             <LogOut className="h-4 w-4" />
             Sair
@@ -231,7 +231,7 @@ export function Sidebar({ onProjectCreated, isOpen, onClose, isProjectView = fal
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm">
           <div className="bg-card border border-border shadow-lg rounded-2xl w-full max-w-md overflow-hidden relative">
             <div className="p-6">
-              <h2 className="text-xl font-bold text-foreground mb-2 text-red-500 flex items-center gap-2">
+              <h2 className="text-xl font-bold text-foreground mb-2 text-destructive flex items-center gap-2">
                 <ShieldAlert size={24} />
                 Atenção: Exclusão de Dados
               </h2>
@@ -250,7 +250,7 @@ export function Sidebar({ onProjectCreated, isOpen, onClose, isProjectView = fal
                 <button
                   onClick={handleDeleteAccount}
                   disabled={isDeletingAccount}
-                  className="px-4 py-2 rounded-lg font-medium text-sm text-white bg-red-600 hover:bg-red-700 transition-colors disabled:opacity-50 flex items-center gap-2"
+                  className="px-4 py-2 rounded-lg font-medium text-sm text-white bg-destructive hover:bg-destructive/90 transition-colors disabled:opacity-50 flex items-center gap-2"
                 >
                   {isDeletingAccount ? (
                     <>

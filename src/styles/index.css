@@ -59,25 +59,54 @@
   }
 
   .dark {
-    --background: 224 71% 4%;
-    --foreground: 210 40% 98%;
-    --card: 224 71% 6%;
-    --card-foreground: 210 40% 98%;
-    --popover: 224 71% 6%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 221 83% 53%;
+    /* Fundo principal: grafite muito escuro, neutro (sem preto absoluto) */
+    --background: 240 6% 6%;
+    /* Texto primário: branco suave */
+    --foreground: 0 0% 98%;
+    /* Superfícies de cards */
+    --card: 240 6% 10%;
+    --card-foreground: 0 0% 98%;
+    /* Modais e popovers */
+    --popover: 240 6% 10%;
+    --popover-foreground: 0 0% 98%;
+    /* Primário: azul usado com moderação */
+    --primary: 221 78% 56%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 224 71% 12%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 224 71% 12%;
-    --muted-foreground: 215 20% 65%;
-    --accent: 224 71% 12%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62% 30%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 224 71% 16%;
-    --input: 224 71% 16%;
-    --ring: 221 83% 53%;
+    /* Superfície secundária: carvão ligeiramente mais claro */
+    --secondary: 240 6% 14%;
+    --secondary-foreground: 0 0% 98%;
+    /* Áreas secundárias desabilitadas */
+    --muted: 240 6% 14%;
+    /* Texto secundário: cinza neutro com contraste suficiente */
+    --muted-foreground: 240 4% 55%;
+    /* Elementos de destaque secundário */
+    --accent: 240 6% 14%;
+    --accent-foreground: 0 0% 98%;
+    /* Destructive: vermelho suave */
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+    /* Bordas sutis */
+    --border: 240 6% 18%;
+    --input: 240 6% 18%;
+    --ring: 221 78% 56%;
+
+    /* Tokens semânticos adicionais para profundidade visual controlada */
+    --surface: 240 6% 8%;
+    --surface-hover: 240 6% 12%;
+    --surface-active: 240 6% 16%;
+    --border-subtle: 240 6% 14%;
+
+    /* Estados semânticos com boa legibilidade no escuro */
+    --success: 142 70% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 45 90% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    /* Capacitor Safe Area Variables */
+    --sat: env(safe-area-inset-top);
+    --sar: env(safe-area-inset-right);
+    --sab: env(safe-area-inset-bottom);
+    --sal: env(safe-area-inset-left);
   }
 
   .dark input[type="radio"],

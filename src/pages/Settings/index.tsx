@@ -128,7 +128,7 @@ export default function Settings() {
         setNotificationsEnabled(true);
         toast.success('Notificações ativadas com sucesso!');
         NotificationService.sendImmediateNotification(
-          'Devban Notificações',
+          'FlowBan Notificações',
           'Você receberá notificações sobre seus prazos de entrega!'
         );
       } else {
@@ -169,7 +169,7 @@ export default function Settings() {
                     ) : (
                       <User size={40} className="text-muted-foreground/50" />
                     )}
-                    <label className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex flex-col items-center justify-center cursor-pointer transition-opacity text-white">
+                    <label className="absolute inset-0 bg-muted/60 opacity-0 group-hover:opacity-100 flex flex-col items-center justify-center cursor-pointer transition-opacity text-white">
                       <Camera size={20} className="mb-1" />
                       <span className="text-[10px] font-bold">Alterar</span>
                       <input 
@@ -257,7 +257,7 @@ export default function Settings() {
                 Aparência
               </h2>
               <p className="text-xs text-muted-foreground mb-4">
-                Escolha como deseja visualizar o painel do Devban no seu dispositivo.
+                Escolha como deseja visualizar o painel do FlowBan no seu dispositivo.
               </p>
               
               <div className="grid grid-cols-3 gap-4">

@@ -88,7 +88,7 @@ export function ProjectHeader({
           >
             <Bell size={20} />
             {pendingRequestsCount > 0 && (
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full animate-pulse"></span>
+              <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-destructive rounded-full animate-pulse"></span>
             )}
           </button>
         )}
@@ -121,7 +121,7 @@ export function ProjectHeader({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+              className="absolute inset-0 bg-background/80 backdrop-blur-sm"
               onClick={() => !isDeleting && setShowDeleteConfirm(false)}
             />
             <motion.div 
@@ -129,7 +129,7 @@ export function ProjectHeader({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
               transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              className="bg-card w-full max-w-[440px] rounded-2xl shadow-[0_0_40px_rgba(0,0,0,0.15)] border border-border/60 overflow-hidden relative z-10 flex flex-col"
+              className="bg-card w-full max-w-[440px] rounded-2xl shadow-lg border border-border/60 overflow-hidden relative z-10 flex flex-col"
             >
               <div className="p-6 pb-5">
                 <div className="flex items-start gap-4">

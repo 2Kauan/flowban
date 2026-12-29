@@ -656,7 +656,7 @@ export function CardModal({ card, isOpen, onClose, onUpdate, onOptimisticDelete,
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="absolute inset-0 bg-black/40 backdrop-blur-sm"
+            className="absolute inset-0 bg-background/40 backdrop-blur-sm"
             onClick={onClose}
           />
           <motion.div 
@@ -664,7 +664,7 @@ export function CardModal({ card, isOpen, onClose, onUpdate, onOptimisticDelete,
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
             transition={{ type: "spring", damping: 25, stiffness: 300 }}
-            className="bg-card w-full max-w-3xl rounded-2xl shadow-2xl border border-border overflow-hidden flex flex-col max-h-[90vh] relative z-10"
+            className="bg-card w-full max-w-3xl rounded-2xl shadow-lg border border-border overflow-hidden flex flex-col max-h-[90vh] relative z-10"
           >
             <div className="flex justify-between items-start p-6 border-b border-border/50 bg-muted/10">
               <div className="flex-1 pr-4 flex items-center gap-2">
@@ -872,9 +872,9 @@ export function CardModal({ card, isOpen, onClose, onUpdate, onOptimisticDelete,
                         className={`w-full bg-background border border-border rounded-lg px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all flex items-center justify-between shadow-sm ${!canEdit ? 'opacity-70 cursor-default' : ''}`}
                       >
                         <div className="flex items-center gap-2">
-                          {priorityValue === 'low' && <><ArrowDownRight size={16} className="text-green-500" /> Baixa</>}
-                          {priorityValue === 'medium' && <><ArrowRight size={16} className="text-blue-500" /> Média</>}
-                          {priorityValue === 'high' && <><ArrowUpRight size={16} className="text-amber-500" /> Alta</>}
+                          {priorityValue === 'low' && <><ArrowDownRight size={16} className="text-success" /> Baixa</>}
+                          {priorityValue === 'medium' && <><ArrowRight size={16} className="text-primary" /> Média</>}
+                          {priorityValue === 'high' && <><ArrowUpRight size={16} className="text-warning" /> Alta</>}
                           {priorityValue === 'urgent' && <><AlertCircle size={16} className="text-destructive" /> Urgente</>}
                         </div>
                         <ChevronDown size={16} className="text-muted-foreground" />
@@ -888,28 +888,28 @@ export function CardModal({ card, isOpen, onClose, onUpdate, onOptimisticDelete,
                               initial={{ opacity: 0, y: -5 }}
                               animate={{ opacity: 1, y: 0 }}
                               exit={{ opacity: 0, y: -5 }}
-                              className="absolute top-full left-0 right-0 mt-2 bg-card border border-border rounded-lg shadow-xl overflow-hidden z-[60]"
+                              className="absolute top-full left-0 right-0 mt-2 bg-card border border-border rounded-lg shadow-lg overflow-hidden z-[60]"
                             >
                             <button
                               type="button"
                               onClick={() => { setValue('priority', 'low', { shouldDirty: true }); setIsPriorityOpen(false); }}
                               className="w-full flex items-center gap-2 px-3 py-2.5 text-sm hover:bg-muted transition-colors text-left"
                             >
-                              <ArrowDownRight size={16} className="text-green-500" /> Baixa
+                              <ArrowDownRight size={16} className="text-success" /> Baixa
                             </button>
                             <button
                               type="button"
                               onClick={() => { setValue('priority', 'medium', { shouldDirty: true }); setIsPriorityOpen(false); }}
                               className="w-full flex items-center gap-2 px-3 py-2.5 text-sm hover:bg-muted transition-colors text-left"
                             >
-                              <ArrowRight size={16} className="text-blue-500" /> Média
+                              <ArrowRight size={16} className="text-primary" /> Média
                             </button>
                             <button
                               type="button"
                               onClick={() => { setValue('priority', 'high', { shouldDirty: true }); setIsPriorityOpen(false); }}
                               className="w-full flex items-center gap-2 px-3 py-2.5 text-sm hover:bg-muted transition-colors text-left"
                             >
-                              <ArrowUpRight size={16} className="text-amber-500" /> Alta
+                              <ArrowUpRight size={16} className="text-warning" /> Alta
                             </button>
                             <button
                               type="button"
@@ -962,7 +962,7 @@ export function CardModal({ card, isOpen, onClose, onUpdate, onOptimisticDelete,
                               initial={{ opacity: 0, y: -5 }}
                               animate={{ opacity: 1, y: 0 }}
                               exit={{ opacity: 0, y: -5 }}
-                              className="absolute top-full left-0 right-0 mt-2 bg-card border border-border rounded-lg shadow-xl overflow-hidden z-[60] max-h-[250px] overflow-y-auto custom-scrollbar"
+                              className="absolute top-full left-0 right-0 mt-2 bg-card border border-border rounded-lg shadow-lg overflow-hidden z-[60] max-h-[250px] overflow-y-auto custom-scrollbar"
                             >
                             {projectMembers.map(member => {
                               const isSelected = localAssignees.some(a => a.id === member.profiles.id);
@@ -1040,7 +1040,7 @@ export function CardModal({ card, isOpen, onClose, onUpdate, onOptimisticDelete,
                             href={getGoogleCalendarWebUrl(watch('title') || 'Tarefa', watch('description'), watch('due_date'))}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-500/10 text-blue-500 hover:bg-blue-500/20 text-xs font-bold transition-all border border-blue-500/20"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary/10 text-primary hover:bg-primary/20 text-xs font-bold transition-all border border-primary/20"
                           >
                             <Calendar className="w-3.5 h-3.5" />
                             Adicionar ao Google Agenda
@@ -1155,7 +1155,7 @@ export function CardModal({ card, isOpen, onClose, onUpdate, onOptimisticDelete,
                         {canEdit && (
                           <button
                             onClick={(e) => handleDeleteSubtask(st.id, e)}
-                            className="p-2 text-muted-foreground hover:text-red-500 hover:bg-red-500/10 rounded-lg transition-colors opacity-0 group-hover:opacity-100"
+                            className="p-2 text-muted-foreground hover:text-destructive hover:bg-destructive/10 rounded-lg transition-colors opacity-0 group-hover:opacity-100"
                             title="Excluir sub-tarefa"
                           >
                             <Trash2 size={16} />

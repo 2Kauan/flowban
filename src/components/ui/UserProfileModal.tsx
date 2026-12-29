@@ -238,17 +238,17 @@ export function UserProfileModal({ isOpen, onClose, userId, projectId, cards = [
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/40 backdrop-blur-sm z-[100]"
+            className="fixed inset-0 bg-background/80 backdrop-blur-sm z-[100]"
             onClick={onClose}
           />
           <motion.div
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[95%] max-w-md bg-card rounded-2xl shadow-2xl z-[110] overflow-hidden border border-border"
+            className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[95%] max-w-md bg-card rounded-2xl shadow-lg z-[110] overflow-hidden border border-border"
           >
             {/* Header / Banner */}
-            <div className="h-24 bg-gradient-to-r from-primary/80 to-primary w-full relative">
+            <div className="h-24 bg-primary w-full relative">
               <button 
                 onClick={onClose}
                 className="absolute top-4 right-4 text-white/80 hover:text-white hover:bg-white/20 p-2 rounded-full transition-colors z-10"
@@ -275,7 +275,7 @@ export function UserProfileModal({ isOpen, onClose, userId, projectId, cards = [
                       {isMe && (
                         <>
                           <div 
-                            className="absolute inset-0 rounded-full bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center cursor-pointer overflow-hidden border-4 border-transparent"
+                            className="absolute inset-0 rounded-full bg-muted/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center cursor-pointer overflow-hidden border-4 border-transparent"
                             onClick={() => fileInputRef.current?.click()}
                           >
                             {isUploading ? (
@@ -384,7 +384,7 @@ export function UserProfileModal({ isOpen, onClose, userId, projectId, cards = [
                             window.location.href = '/login';
                           }
                         }}
-                        className="text-sm font-semibold text-red-500 hover:text-red-600 hover:bg-red-500/10 px-4 py-2 rounded-lg transition-colors flex items-center justify-center gap-2 w-full"
+                        className="text-sm font-semibold text-destructive hover:bg-destructive/10 px-4 py-2 rounded-lg transition-colors flex items-center justify-center gap-2 w-full"
                       >
                         <LogOut size={16} />
                         Mudar de Conta / Sair

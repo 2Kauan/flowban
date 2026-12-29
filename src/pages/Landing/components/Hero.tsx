@@ -180,7 +180,7 @@ function CardContent({ card }: CardContentProps) {
         </div>
 
         <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
+          <span className="w-1.5 h-1.5 rounded-full bg-success" />
           <span>Ativo</span>
         </div>
       </div>
@@ -216,7 +216,7 @@ function KanbanCard({ card, isAutoMoving }: CardProps) {
     shadow-lg
     transition-all duration-200 ease-out
     will-change-auto
-    ${isAutoMoving ? 'shadow-xl -translate-y-2' : ''}
+    ${isAutoMoving ? 'shadow-lg -translate-y-2' : ''}
   `;
 
   const overlayCardClass = `
@@ -681,7 +681,7 @@ export function Hero() {
         >
           <Link
             to="/register"
-            className="flex items-center gap-2 px-8 py-4 bg-primary text-primary-foreground rounded-lg text-lg font-semibold hover:bg-primary/90 transition-all hover:scale-105 shadow-[0_0_40px_rgba(192,132,252,0.4)]"
+            className="flex items-center gap-2 px-8 py-4 bg-primary text-primary-foreground rounded-lg text-lg font-semibold hover:bg-primary/90 transition-all hover:scale-105 shadow-lg"
           >
             Começar Gratuitamente
             <ArrowRight className="h-5 w-5" />
@@ -703,14 +703,14 @@ export function Hero() {
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.4 }}
-          className="w-full max-w-5xl rounded-2xl md:rounded-3xl border border-border/50 bg-background/50 backdrop-blur-xl shadow-2xl overflow-hidden flex flex-col"
+          className="w-full max-w-5xl rounded-2xl md:rounded-3xl border border-border/50 bg-background/50 backdrop-blur-xl shadow-lg overflow-hidden flex flex-col"
         >
           {/* Mockup Header/Browser Bar */}
           <div className="h-12 border-b border-border/50 bg-muted/30 flex items-center px-4 gap-2">
             <div className="flex gap-1.5">
-              <div className="w-3 h-3 rounded-full bg-red-500/80" />
-              <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
-              <div className="w-3 h-3 rounded-full bg-green-500/80" />
+              <div className="w-3 h-3 rounded-full bg-destructive/80" />
+              <div className="w-3 h-3 rounded-full bg-warning/80" />
+              <div className="w-3 h-3 rounded-full bg-success/80" />
             </div>
             <div className="mx-auto w-1/3 h-6 bg-background rounded-md border border-border/50 flex items-center justify-center">
               <span className="text-[10px] text-muted-foreground font-mono">flowban.app</span>

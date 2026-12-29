@@ -372,7 +372,7 @@ export const subscribeToGoogleCalendarWebhook = async (providerRefreshToken?: st
   }
 };
 
-export const syncGoogleCalendarToDevban = async () => {
+export const syncGoogleCalendarToFlowBan = async () => {
   try {
     const { data: { session } } = await supabase.auth.getSession();
     if (!session) return;
@@ -406,6 +406,6 @@ export const syncGoogleCalendarToDevban = async () => {
       }
     }
   } catch (err) {
-    console.error('Error syncing Google Calendar to Devban:', err);
+    console.error('Error syncing Google Calendar to FlowBan:', err);
   }
 };

@@ -286,7 +286,7 @@ export default function ProjectCheckout() {
                   initial={{ opacity: 0, x: 20 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, scale: 0.95 }}
-                  className="bg-card border border-border shadow-2xl rounded-3xl p-8 flex flex-col items-center text-center"
+                  className="bg-card border border-border shadow-lg rounded-3xl p-8 flex flex-col items-center text-center"
                 >
                   <h3 className="text-xl font-bold mb-2 text-foreground">Escaneie o QR Code</h3>
                   <p className="text-sm text-muted-foreground mb-6">Abra o app do seu banco e escaneie o código abaixo para pagar via PIX.</p>
@@ -327,7 +327,7 @@ export default function ProjectCheckout() {
                     <button
                       onClick={handleCancelPurchase}
                       disabled={isProcessing}
-                      className="w-full h-12 bg-red-500/10 text-red-500 font-bold rounded-xl hover:bg-red-500/20 transition-all flex items-center justify-center gap-2 disabled:opacity-70 disabled:pointer-events-none"
+                      className="w-full h-12 bg-destructive/10 text-destructive font-bold rounded-xl hover:bg-destructive/20 transition-all flex items-center justify-center gap-2 disabled:opacity-70 disabled:pointer-events-none"
                     >
                       Cancelar Compra
                     </button>
@@ -339,7 +339,7 @@ export default function ProjectCheckout() {
                   initial={{ opacity: 0, x: 20 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, scale: 0.95 }}
-                  className="bg-card border border-border shadow-2xl rounded-3xl p-8 flex flex-col items-center text-center"
+                  className="bg-card border border-border shadow-lg rounded-3xl p-8 flex flex-col items-center text-center"
                 >
                   <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-4 text-primary">
                     <CreditCard size={32} />
@@ -369,7 +369,7 @@ export default function ProjectCheckout() {
                     <button
                       onClick={handleCancelPurchase}
                       disabled={isProcessing}
-                      className="w-full h-12 bg-red-500/10 text-red-500 font-bold rounded-xl hover:bg-red-500/20 transition-all flex items-center justify-center gap-2 disabled:opacity-70 disabled:pointer-events-none"
+                      className="w-full h-12 bg-destructive/10 text-destructive font-bold rounded-xl hover:bg-destructive/20 transition-all flex items-center justify-center gap-2 disabled:opacity-70 disabled:pointer-events-none"
                     >
                       Cancelar Compra
                     </button>
@@ -381,7 +381,7 @@ export default function ProjectCheckout() {
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                className="bg-card border border-border shadow-2xl rounded-3xl p-8"
+                className="bg-card border border-border shadow-lg rounded-3xl p-8"
               >
                 <div className="flex items-center justify-between mb-8">
                   <div>
@@ -462,13 +462,13 @@ export default function ProjectCheckout() {
               key="success-message"
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
-                className="bg-card border border-border shadow-2xl rounded-3xl p-10 text-center flex flex-col items-center justify-center"
+                className="bg-card border border-border shadow-lg rounded-3xl p-10 text-center flex flex-col items-center justify-center"
               >
                 <motion.div
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
                   transition={{ type: 'spring', damping: 12, stiffness: 200, delay: 0.2 }}
-                  className="w-20 h-20 bg-green-500/20 text-green-500 rounded-full flex items-center justify-center mb-6"
+                  className="w-20 h-20 bg-success/20 text-success rounded-full flex items-center justify-center mb-6"
                 >
                   <CheckCircle2 size={40} />
                 </motion.div>

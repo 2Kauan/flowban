@@ -30,7 +30,7 @@ export function AIPaywall({ project }: AIPaywallProps) {
       <motion.div 
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="max-w-xl w-full bg-card/80 backdrop-blur-xl border border-border/50 rounded-3xl p-8 md:p-12 shadow-2xl relative z-10 overflow-hidden"
+        className="max-w-xl w-full bg-card/80 backdrop-blur-xl border border-border/50 rounded-3xl p-8 md:p-12 shadow-lg relative z-10 overflow-hidden"
       >
         {/* Premium Badge */}
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold mb-6">
@@ -39,7 +39,7 @@ export function AIPaywall({ project }: AIPaywallProps) {
         </div>
 
         <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-foreground mb-4 leading-tight">
-          Destrave o poder da <span className="bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">Inteligência Artificial</span>.
+          Destrave o poder da <span className="text-primary">Inteligência Artificial</span>.
         </h2>
         
         <p className="text-muted-foreground text-lg mb-8 leading-relaxed">
@@ -67,8 +67,6 @@ export function AIPaywall({ project }: AIPaywallProps) {
           onClick={handleUpgrade}
           className="w-full relative group overflow-hidden rounded-xl bg-primary text-primary-foreground p-4 font-bold shadow-lg transition-all hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2"
         >
-          {/* Shine effect */}
-          <div className="absolute inset-0 -translate-x-full group-hover:animate-[shimmer_1.5s_infinite] bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-12" />
           Tornar este Projeto Premium
           <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
         </button>

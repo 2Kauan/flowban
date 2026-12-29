@@ -484,7 +484,7 @@ export function CreateProjectModal({ isOpen, onClose, onSuccess }: CreateProject
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="absolute inset-0 bg-black/60"
+            className="absolute inset-0 bg-background/80 backdrop-blur-sm"
             onClick={onClose}
           />
           <motion.div 
@@ -492,7 +492,7 @@ export function CreateProjectModal({ isOpen, onClose, onSuccess }: CreateProject
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
             transition={{ type: "spring", damping: 25, stiffness: 300 }}
-            className="bg-card w-full max-w-md max-h-[90vh] flex flex-col rounded-2xl shadow-[0_0_40px_rgba(0,0,0,0.15)] border border-border overflow-hidden relative z-10"
+            className="bg-card w-full max-w-md max-h-[90vh] flex flex-col rounded-2xl shadow-lg border border-border overflow-hidden relative z-10"
           >
             <div className="flex justify-between items-center p-6 border-b border-border/50 shrink-0">
               <h2 className="text-xl font-bold text-foreground">
@@ -674,7 +674,7 @@ export function CreateProjectModal({ isOpen, onClose, onSuccess }: CreateProject
                         isLoading || 
                         (paymentMethod === 'credit_card' && (!cardNumber || !cardName || !cardExpiry || !cardCvv))
                       }
-                      className="px-6 py-2.5 bg-primary text-primary-foreground rounded-xl hover:bg-primary-hover shadow-md hover:shadow-lg transition-all font-bold text-sm flex items-center justify-center min-w-[120px] active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="px-6 py-2.5 bg-primary text-primary-foreground rounded-xl hover:bg-primary/90 shadow-md hover:shadow-lg transition-all font-bold text-sm flex items-center justify-center min-w-[120px] active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {isLoading ? <Loader2 size={18} className="animate-spin" /> : (paymentMethod === 'credit_card' ? 'Pagar R$ 7,00' : (requiresPayment ? 'Gerar PIX' : 'Criar Projeto'))}
                     </button>
@@ -826,7 +826,7 @@ export function CreateProjectModal({ isOpen, onClose, onSuccess }: CreateProject
                         (activeTab === 'buy' && (bulkQuantity === '' || bulkQuantity < 1)) ||
                         (paymentMethod === 'credit_card' && (!cardNumber || !cardName || !cardExpiry || !cardCvv))
                       }
-                      className="px-6 py-3 bg-primary text-primary-foreground rounded-xl hover:bg-primary-hover shadow-md hover:shadow-lg transition-all font-bold text-sm flex items-center justify-center min-w-[120px] active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="px-6 py-3 bg-primary text-primary-foreground rounded-xl hover:bg-primary/90 shadow-md hover:shadow-lg transition-all font-bold text-sm flex items-center justify-center min-w-[120px] active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {isLoading ? <Loader2 size={18} className="animate-spin" /> : (paymentMethod === 'credit_card' ? `Pagar R$ ${(activeTab === 'buy' ? ((typeof bulkQuantity === 'number' ? bulkQuantity : 0) * 7) : 7).toFixed(2).replace('.', ',')}` : 'Comprar Vagas')}
                     </button>
@@ -844,7 +844,7 @@ export function CreateProjectModal({ isOpen, onClose, onSuccess }: CreateProject
                       <>
                         <p className="text-sm text-muted-foreground mb-6">Escaneie o QR Code ou copie o código PIX para liberar seu acesso.</p>
                         
-                        <div className="bg-white p-3 rounded-xl shadow-sm inline-block mx-auto mb-4 border border-border">
+                        <div className="bg-card p-3 rounded-xl shadow-sm inline-block mx-auto mb-4 border border-border">
                           <img 
                             src={paymentData?.pixEncodedImage ? `data:image/png;base64,${paymentData.pixEncodedImage}` : `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(paymentData?.pixQrCode || 'mock-pix-code')}`}
                             alt="QR Code PIX"
@@ -887,7 +887,7 @@ export function CreateProjectModal({ isOpen, onClose, onSuccess }: CreateProject
                         }
                       }}
                       disabled={isLoading}
-                      className="w-full px-6 py-3.5 bg-primary text-primary-foreground rounded-xl hover:bg-primary-hover hover:shadow-lg hover:shadow-primary/20 transition-all font-bold flex items-center justify-center text-sm active:scale-95 select-none"
+                      className="w-full px-6 py-3.5 bg-primary text-primary-foreground rounded-xl hover:bg-primary/90 hover:shadow-lg transition-all font-bold flex items-center justify-center text-sm active:scale-95 select-none"
                     >
                       {isLoading ? <Loader2 size={18} className="animate-spin" /> : 'Já paguei o PIX, confirmar!'}
                     </button>

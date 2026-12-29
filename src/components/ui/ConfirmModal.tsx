@@ -32,7 +32,7 @@ export function ConfirmModal({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="absolute inset-0 bg-black/60"
+            className="absolute inset-0 bg-background/80 backdrop-blur-sm"
             onClick={onCancel}
           />
           <motion.div 
@@ -40,7 +40,7 @@ export function ConfirmModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
             transition={{ type: "spring", damping: 25, stiffness: 300 }}
-            className="bg-card w-full max-w-sm rounded-2xl shadow-[0_0_40px_rgba(0,0,0,0.15)] border border-border overflow-hidden relative z-[61]"
+            className="bg-card w-full max-w-sm rounded-2xl shadow-lg border border-border overflow-hidden relative z-[61]"
           >
             <div className="p-6">
               <div className="flex items-start gap-4 mb-4">
@@ -63,7 +63,7 @@ export function ConfirmModal({
                   onClick={() => {
                     onConfirm();
                   }}
-                  className={`px-5 py-2 ${isDanger ? 'bg-destructive text-destructive-foreground hover:bg-red-700' : 'bg-primary text-primary-foreground hover:bg-primary-hover'} rounded-xl shadow-md transition-all font-bold text-sm active:scale-95`}
+                  className={`px-5 py-2 ${isDanger ? 'bg-destructive text-destructive-foreground hover:bg-destructive/90' : 'bg-primary text-primary-foreground hover:bg-primary/90'} rounded-xl shadow-md transition-all font-bold text-sm active:scale-95`}
                 >
                   {confirmText}
                 </button>

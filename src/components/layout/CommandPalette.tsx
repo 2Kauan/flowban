@@ -54,7 +54,7 @@ export function CommandPalette() {
 
   return (
     <div className="fixed inset-0 z-50 bg-background/50 backdrop-blur-sm flex items-start justify-center pt-[20vh]" onClick={() => setOpen(false)}>
-      <div className="w-full max-w-lg bg-card border border-border shadow-2xl rounded-xl overflow-hidden" onClick={e => e.stopPropagation()}>
+      <div className="w-full max-w-lg bg-card border border-border shadow-lg rounded-xl overflow-hidden" onClick={e => e.stopPropagation()}>
         <Command
           className="w-full h-full flex flex-col"
           loop

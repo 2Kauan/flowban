@@ -125,7 +125,7 @@ export function PlanningHeader({
                       animate={{ opacity: 1, scale: 1, y: 0 }}
                       exit={{ opacity: 0, scale: 0.95, y: 5 }}
                       transition={{ duration: 0.15 }}
-                      className="absolute right-0 sm:left-1/2 sm:-translate-x-1/2 top-full mt-2 z-50 w-72 bg-card border border-border shadow-2xl rounded-2xl p-4 backdrop-blur-md"
+                      className="absolute right-0 sm:left-1/2 sm:-translate-x-1/2 top-full mt-2 z-50 w-72 bg-card border border-border shadow-lg rounded-2xl p-4 backdrop-blur-md"
                     >
                       {/* Year Selector */}
                       <div className="flex items-center justify-between pb-3 mb-3 border-b border-border/50">

@@ -59,7 +59,7 @@ export function Navbar() {
             aria-label="Alternar tema"
           >
             {isDark ? (
-              <Sun size={20} className="text-amber-500 hover:rotate-12 transition-transform" />
+              <Sun size={20} className="text-warning hover:rotate-12 transition-transform" />
             ) : (
               <Moon size={20} className="text-slate-700 hover:-rotate-12 transition-transform" />
             )}

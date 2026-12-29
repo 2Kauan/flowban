@@ -220,7 +220,7 @@ export const syncSelectedCardsToGoogleTasks = async (cardIds: string[]) => {
   }
 };
 
-export const syncGoogleTasksToDevban = async () => {
+export const syncGoogleTasksToFlowBan = async () => {
   try {
     const { data: { session } } = await supabase.auth.getSession();
     if (!session) return;
@@ -264,6 +264,6 @@ export const syncGoogleTasksToDevban = async () => {
       }
     }
   } catch (err) {
-    console.error('Error syncing Google Tasks to Devban:', err);
+    console.error('Error syncing Google Tasks to FlowBan:', err);
   }
 };

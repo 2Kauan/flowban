@@ -159,7 +159,7 @@ export function ShareModal({ isOpen, onClose, project, onUpdate }: ShareModalPro
           <motion.div
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[95%] max-w-[500px] bg-card border border-border shadow-xl rounded-2xl z-50 flex flex-col max-h-[90vh]"
+            className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[95%] max-w-[500px] bg-card border border-border shadow-lg rounded-2xl z-50 flex flex-col max-h-[90vh]"
           >
             {/* Header */}
             <div className="flex items-center justify-between p-6 pb-2">
@@ -260,7 +260,7 @@ export function ShareModal({ isOpen, onClose, project, onUpdate }: ShareModalPro
                 <h3 className="text-sm font-semibold mb-3 text-muted-foreground">Acesso geral</h3>
                 
                 <div className="flex items-start gap-4 p-3 rounded-lg hover:bg-muted/50 transition-colors">
-                  <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${shareEnabled ? 'bg-green-500/20 text-green-600' : 'bg-muted text-muted-foreground'}`}>
+                  <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${shareEnabled ? 'bg-success/20 text-success' : 'bg-muted text-muted-foreground'}`}>
                     {shareEnabled ? <Globe size={20} /> : <Lock size={20} />}
                   </div>
                   

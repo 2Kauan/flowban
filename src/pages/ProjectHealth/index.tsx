@@ -166,8 +166,8 @@ export default function ProjectHealth() {
                   <strong className="text-foreground">SAÚDE GERAL:</strong>{' '}
                   <span className={
                     (100 - metrics.avgRisk) < 30 ? 'text-destructive font-bold' : 
-                    (100 - metrics.avgRisk) >= 80 ? 'text-green-500 font-bold' : 
-                    'text-yellow-500 font-bold'
+                    (100 - metrics.avgRisk) >= 80 ? 'text-success font-bold' : 
+                    'text-warning font-bold'
                   }>
                     {(100 - metrics.avgRisk) < 30 ? 'Crítica' : (100 - metrics.avgRisk) >= 80 ? 'Excelente' : 'Moderada'} ({100 - metrics.avgRisk}%)
                   </span>

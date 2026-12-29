@@ -203,7 +203,7 @@ export default function Notifications() {
                   )}
                   <button
                     onClick={() => deleteNotification(notification.id)}
-                    className="p-1.5 text-muted-foreground hover:text-red-500 hover:bg-red-500/10 rounded-md transition-colors"
+                    className="p-1.5 text-muted-foreground hover:text-destructive hover:bg-destructive/10 rounded-md transition-colors"
                     title="Excluir"
                   >
                     <Trash2 className="h-4 w-4" />

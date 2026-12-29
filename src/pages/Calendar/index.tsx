@@ -437,7 +437,7 @@ export default function Calendar() {
                 onClick={() => setIsProjectPickerOpen(false)}
               >
                 <div 
-                  className="bg-card border border-border rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden"
+                  className="bg-card border border-border rounded-2xl shadow-lg w-full max-w-sm overflow-hidden"
                   onClick={(e) => e.stopPropagation()}
                 >
                   <div className="p-5 border-b border-border/50">

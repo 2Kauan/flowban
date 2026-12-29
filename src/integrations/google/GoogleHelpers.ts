@@ -99,7 +99,7 @@ export const buildRichEventDescription = (
     });
   }
 
-  parts.push('\n----------------------------------------\nDevban - Gerenciador Kanban Inteligente');
+  parts.push('\n----------------------------------------\nFlowBan - Gerenciador Kanban Inteligente');
 
   return parts.join('\n');
 };
@@ -120,7 +120,7 @@ export const getGoogleCalendarWebUrl = (
 
   const text = encodeURIComponent(title);
   const cleanDesc = description ? description.replace(/<[^>]*>?/gm, '') : '';
-  const details = encodeURIComponent(`Prioridade: ${priority || 'Normal'}\n\n${cleanDesc}\n\nEnviado via Devban`);
+  const details = encodeURIComponent(`Prioridade: ${priority || 'Normal'}\n\n${cleanDesc}\n\nEnviado via FlowBan`);
 
   return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${text}&details=${details}&dates=${startStr}/${endStr}`;
 };

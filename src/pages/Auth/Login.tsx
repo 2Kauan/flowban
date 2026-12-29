@@ -99,16 +99,12 @@ export default function Login() {
   return (
     <div className="min-h-screen w-full flex items-center justify-center bg-muted/20 relative overflow-hidden p-4">
       {/* Background decorations */}
-      <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/20 rounded-full blur-[100px]" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-secondary/20 rounded-full blur-[100px]" />
-      </div>
 
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="w-full max-w-md bg-background rounded-2xl shadow-xl border border-border/50 p-8 relative z-10"
+        className="w-full max-w-md bg-background rounded-2xl shadow-lg border border-border/50 p-8 relative z-10"
       >
         <div className="text-center mb-8">
           <Link to="/" className="inline-flex items-center justify-center gap-2 -mb-16">
@@ -238,7 +234,7 @@ export default function Login() {
               initial={{ scale: 0.5, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ type: "spring", stiffness: 260, damping: 20 }}
-              className="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary/20 to-primary/5 border border-primary/20 flex items-center justify-center text-primary mx-auto shadow-sm"
+              className="w-16 h-16 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary mx-auto shadow-sm"
             >
               <MailCheck size={32} />
             </motion.div>

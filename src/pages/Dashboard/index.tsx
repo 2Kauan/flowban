@@ -172,14 +172,14 @@ export default function Dashboard() {
               <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Projetos Finalizados</span>
               <div className="flex items-end justify-between">
                 <span className="text-3xl font-bold text-foreground">{isLoading ? '-' : completedProjects}</span>
-                <span className="text-xs text-blue-500 font-medium bg-blue-500/10 px-2 py-0.5 rounded-full">{activeProjects} ativos</span>
+                <span className="text-xs text-primary font-medium bg-primary/10 px-2 py-0.5 rounded-full">{activeProjects} ativos</span>
               </div>
             </div>
             <div className="bg-card border border-border/60 rounded-xl p-4 shadow-sm flex flex-col justify-between h-28">
               <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Tarefas Concluídas</span>
               <div className="flex items-end justify-between">
                 <span className="text-3xl font-bold text-foreground">{isLoading ? '-' : totalCompleted}</span>
-                <span className="text-xs text-green-500 font-medium bg-green-500/10 px-2 py-0.5 rounded-full">{completedThisWeek} na última semana</span>
+                <span className="text-xs text-success font-medium bg-success/10 px-2 py-0.5 rounded-full">{completedThisWeek} na última semana</span>
               </div>
             </div>
           </div>

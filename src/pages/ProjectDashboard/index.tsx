@@ -171,37 +171,37 @@ export default function ProjectDashboard() {
           onClick={() => setSelectedMetric('completed')}
           className="bg-card border border-border/40 p-5 rounded-2xl shadow-sm flex items-start gap-4 hover:border-green-500/30 transition-colors cursor-pointer group"
         >
-          <div className="p-3 bg-green-500/10 text-green-500 rounded-xl group-hover:scale-110 transition-transform">
+          <div className="p-3 bg-success/10 text-success rounded-xl group-hover:scale-110 transition-transform">
             <CheckCircle2 size={24} />
           </div>
           <div>
-            <p className="text-sm text-muted-foreground font-medium mb-1 group-hover:text-green-500 transition-colors">Concluídas</p>
+            <p className="text-sm text-muted-foreground font-medium mb-1 group-hover:text-success transition-colors">Concluídas</p>
             <h3 className="text-2xl font-bold text-foreground">{completedCards}</h3>
           </div>
         </div>
 
         <div 
           onClick={() => setSelectedMetric('inProgress')}
-          className="bg-card border border-border/40 p-5 rounded-2xl shadow-sm flex items-start gap-4 hover:border-blue-500/30 transition-colors cursor-pointer group"
+          className="bg-card border border-border/40 p-5 rounded-2xl shadow-sm flex items-start gap-4 hover:border-primary/30 transition-colors cursor-pointer group"
         >
-          <div className="p-3 bg-blue-500/10 text-blue-500 rounded-xl group-hover:scale-110 transition-transform">
+          <div className="p-3 bg-primary/10 text-primary rounded-xl group-hover:scale-110 transition-transform">
             <Clock size={24} />
           </div>
           <div>
-            <p className="text-sm text-muted-foreground font-medium mb-1 group-hover:text-blue-500 transition-colors">Em Andamento</p>
+            <p className="text-sm text-muted-foreground font-medium mb-1 group-hover:text-primary transition-colors">Em Andamento</p>
             <h3 className="text-2xl font-bold text-foreground">{inProgressCards}</h3>
           </div>
         </div>
 
         <div 
           onClick={() => setSelectedMetric('overdue')}
-          className="bg-card border border-border/40 p-5 rounded-2xl shadow-sm flex items-start gap-4 hover:border-red-500/30 transition-colors cursor-pointer group"
+          className="bg-card border border-border/40 p-5 rounded-2xl shadow-sm flex items-start gap-4 hover:border-destructive/30 transition-colors cursor-pointer group"
         >
-          <div className="p-3 bg-red-500/10 text-red-500 rounded-xl group-hover:scale-110 transition-transform">
+          <div className="p-3 bg-destructive/10 text-destructive rounded-xl group-hover:scale-110 transition-transform">
             <AlertCircle size={24} />
           </div>
           <div>
-            <p className="text-sm text-muted-foreground font-medium mb-1 group-hover:text-red-500 transition-colors">Atrasadas</p>
+            <p className="text-sm text-muted-foreground font-medium mb-1 group-hover:text-destructive transition-colors">Atrasadas</p>
             <h3 className="text-2xl font-bold text-foreground">{overdueCards}</h3>
           </div>
         </div>
@@ -305,7 +305,7 @@ export default function ProjectDashboard() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+              className="absolute inset-0 bg-background/80 backdrop-blur-sm"
               onClick={() => setSelectedMetric(null)}
             />
             <motion.div 
@@ -313,7 +313,7 @@ export default function ProjectDashboard() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
               transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              className="bg-card w-full max-w-[600px] max-h-[80vh] rounded-2xl shadow-2xl border border-border/60 overflow-hidden relative z-10 flex flex-col"
+              className="bg-card w-full max-w-[600px] max-h-[80vh] rounded-2xl shadow-lg border border-border/60 overflow-hidden relative z-10 flex flex-col"
             >
               <div className="flex items-center justify-between p-6 border-b border-border/40">
                 <h2 className="text-lg font-bold text-foreground">{getSelectedMetricTitle()}</h2>

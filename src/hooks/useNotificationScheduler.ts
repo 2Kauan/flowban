@@ -52,7 +52,7 @@ export function useNotificationScheduler() {
             const lastAlert = lastAlertStr ? new Date(lastAlertStr) : null;
             
             if (!lastAlert || (now.getTime() - lastAlert.getTime() > 30 * 60 * 1000)) {
-              NotificationService.sendImmediateNotification('Devban - TAREFA URGENTE', `A tarefa "${card.title}" está marcada como urgente!`, card.id, card.project_id);
+              NotificationService.sendImmediateNotification('FlowBan - TAREFA URGENTE', `A tarefa "${card.title}" está marcada como urgente!`, card.id, card.project_id);
               localStorage.setItem(lastAlertKey, now.toISOString());
             }
           }

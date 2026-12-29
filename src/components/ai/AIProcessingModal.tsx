@@ -17,7 +17,7 @@ export function AIProcessingModal({ state, onClose }: AIProcessingModalProps) {
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.95 }}
-          className="bg-card border border-border shadow-2xl rounded-2xl w-full max-w-sm p-6 flex flex-col items-center text-center relative overflow-hidden"
+          className="bg-card border border-border shadow-lg rounded-2xl w-full max-w-sm p-6 flex flex-col items-center text-center relative overflow-hidden"
         >
           {/* Progress Bar Background */}
           <div className="absolute top-0 left-0 w-full h-1 bg-muted">
@@ -31,9 +31,9 @@ export function AIProcessingModal({ state, onClose }: AIProcessingModalProps) {
 
           <div className="mt-4 mb-6">
             {state.status === 'error' ? (
-              <AlertCircle size={48} className="text-red-500" />
+              <AlertCircle size={48} className="text-destructive" />
             ) : state.status === 'success' ? (
-              <CheckCircle2 size={48} className="text-green-500" />
+              <CheckCircle2 size={48} className="text-success" />
             ) : (
               <Loader2 size={48} className="text-primary animate-spin" />
             )}

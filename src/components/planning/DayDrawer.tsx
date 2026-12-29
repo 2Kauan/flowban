@@ -38,7 +38,7 @@ export function DayDrawer({ isOpen, date, onClose, cards, onEventClick, onNewTas
             animate={{ x: 0, opacity: 1 }}
             exit={{ x: '100%', opacity: 0.5 }}
             transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-            className="fixed inset-y-0 right-0 w-full sm:w-[400px] bg-card border-l border-border shadow-2xl z-50 flex flex-col"
+            className="fixed inset-y-0 right-0 w-full sm:w-[400px] bg-card border-l border-border shadow-lg z-50 flex flex-col"
           >
             {/* Header */}
             <div className="flex items-center justify-between p-4 border-b border-border/50 shrink-0">
@@ -122,10 +122,10 @@ export function DayDrawer({ isOpen, date, onClose, cards, onEventClick, onNewTas
                         <div className="flex flex-wrap gap-2 mt-2 pt-2 border-t border-border/50">
                           {event.priority && (
                             <span className={`text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-sm ${
-                              event.priority === 'low' ? 'bg-green-500/10 text-green-600' :
-                              event.priority === 'medium' ? 'bg-blue-500/10 text-blue-600' :
-                              event.priority === 'high' ? 'bg-orange-500/10 text-orange-600' :
-                              'bg-red-500/10 text-red-600'
+                              event.priority === 'low' ? 'bg-success/10 text-success' :
+                              event.priority === 'medium' ? 'bg-primary/10 text-primary' :
+                              event.priority === 'high' ? 'bg-warning/10 text-warning' :
+                              'bg-destructive/10 text-destructive'
                             }`}>
                               {event.priority === 'urgent' ? 'Urgente' : 
                                event.priority === 'high' ? 'Alta' : 

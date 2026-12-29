@@ -285,7 +285,7 @@ export const KanbanCardInner = forwardRef<HTMLDivElement, KanbanCardProps>(
     const getDueDateBadge = () => {
       if (!card.due_date) return null;
       if (isCompleted) {
-        return { text: 'Concluído', color: 'text-green-600 bg-green-500/10 border-green-500/20' };
+        return { text: 'Concluído', color: 'text-success bg-success/10 border-success/20' };
       }
       const due = new Date(card.due_date);
       const now = new Date();
@@ -300,11 +300,11 @@ export const KanbanCardInner = forwardRef<HTMLDivElement, KanbanCardProps>(
       }
 
       if (diffHours <= 24) {
-        return { text: `Expira em ${diffHours}h`, color: 'text-amber-600 bg-amber-500/10 border-amber-500/20 font-medium' };
+        return { text: `Expira em ${diffHours}h`, color: 'text-warning bg-warning/10 border-warning/20 font-medium' };
       }
 
       const diffDays = Math.ceil(diffHours / 24);
-      return { text: `Expira em ${diffDays}d`, color: 'text-blue-600 bg-blue-500/10 border-blue-500/20' };
+      return { text: `Expira em ${diffDays}d`, color: 'text-primary bg-primary/10 border-primary/20' };
     };
 
     const getCreatedDateFormatted = () => {
@@ -411,9 +411,9 @@ export const KanbanCardInner = forwardRef<HTMLDivElement, KanbanCardProps>(
     }
 
     const priorityColors = {
-      low: 'text-green-500',
-      medium: 'text-blue-500',
-      high: 'text-amber-500',
+      low: 'text-success',
+      medium: 'text-primary',
+      high: 'text-warning',
       urgent: 'text-destructive',
     };
 
@@ -453,7 +453,7 @@ export const KanbanCardInner = forwardRef<HTMLDivElement, KanbanCardProps>(
           {...attributes} 
           {...listeners}
           className={`group bg-card hover:bg-muted/30 p-3 rounded-lg border shadow-sm cursor-grab active:cursor-grabbing transition-all relative flex flex-col gap-2 z-10 ${
-            isOverlay ? 'shadow-xl ring-1 ring-primary/20' : ''
+            isOverlay ? 'shadow-lg ring-1 ring-primary/20' : ''
           } ${isSelected ? 'border-primary bg-primary/5 ring-1 ring-primary' : 'border-border/60'} ${isCompleted && !isOverlay ? 'opacity-50' : ''}`}
         >
         {/* Left Color Indicator (Optional based on column or tag) */}
@@ -708,7 +708,7 @@ export const KanbanCardInner = forwardRef<HTMLDivElement, KanbanCardProps>(
                               className="text-muted-foreground hover:text-primary shrink-0 transition-colors"
                             >
                               {isStCompleted ? (
-                                <CheckCircle2 size={13} className="text-green-500" />
+                                <CheckCircle2 size={13} className="text-success" />
                               ) : (
                                 <Square size={13} />
                               )}
@@ -800,7 +800,7 @@ export const KanbanCardInner = forwardRef<HTMLDivElement, KanbanCardProps>(
                                 />
                                 <button
                                   type="submit"
-                                  className="p-1 text-green-500 hover:text-green-600 rounded hover:bg-green-500/10 shrink-0"
+                                  className="p-1 text-success hover:text-success/90 hover:bg-success/10 rounded shrink-0"
                                   title="Salvar"
                                 >
                                   <Check size={12} />
