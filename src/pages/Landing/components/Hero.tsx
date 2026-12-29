@@ -679,7 +679,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.3 }}
-          className="flex flex-col sm:flex-row gap-4 items-center justify-center mb-20"
+          className="flex justify-center mb-20"
         >
           <Link
             to="/register"
@@ -688,12 +688,6 @@ export function Hero() {
             Começar Gratuitamente
             <ArrowRight className="h-5 w-5" />
           </Link>
-          <a
-            href="#demo"
-            className="flex items-center gap-2 px-8 py-4 bg-transparent border border-border text-foreground rounded-lg text-lg font-medium hover:bg-muted transition-all"
-          >
-            Assistir Demonstração
-          </a>
         </motion.div>
 
         {/* Mockup */}
