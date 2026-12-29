@@ -149,7 +149,7 @@ function KanbanCard({ card, isAutoMoving }: CardProps) {
         ...(isCurrentlyDragging
           ? { transform: CSS.Transform.toString(transform) }
           : {}),
-        opacity: isCurrentlyDragging ? 0.9 : 1,
+        opacity: isCurrentlyDragging ? 0.95 : 1,
       }}
       layout={!isCurrentlyDragging}
       layoutId={card.id}
@@ -160,10 +160,22 @@ function KanbanCard({ card, isAutoMoving }: CardProps) {
         border border-border/60
         bg-card
         shadow-lg
-        transition-all duration-200
-        ${isCurrentlyDragging ? 'shadow-2xl scale-105 z-50 bg-card/95' : ''}
+        transition-all duration-200 ease-out
+        will-change-auto
+        ${isCurrentlyDragging
+          ? 'shadow-[0_20px_40px_-10px_rgba(0,0,0,0.30)] scale-[1.04] z-50 bg-card/95 rotate-[-1deg] border-primary/50'
+          : 'shadow-lg border-border/60'
+        }
         ${isAutoMoving ? 'shadow-xl -translate-y-2' : ''}
       `}
+      animate={{
+        scale: isCurrentlyDragging ? 1.04 : 1,
+        rotate: isCurrentlyDragging ? -1 : 0,
+      }}
+      transition={{
+        duration: 0.18,
+        ease: 'easeOut',
+      }}
       whileHover={
         !isDraggingOrAuto
           ? { y: -4, scale: 1.02 }
@@ -244,7 +256,14 @@ function KanbanColumn({ id, title, cards, isAutoMovingCardId }: ColumnProps) {
   const isDraggingOver = over?.id === id && isOver;
 
   return (
-    <div ref={setNodeRef} className="flex flex-col h-full w-full min-w-0">
+    <div
+      ref={setNodeRef}
+      className={`
+        flex flex-col h-full w-full min-w-0
+        transition-all duration-200 ease-out
+        ${isDraggingOver ? 'border-2 border-primary/60 bg-primary/5 rounded-2xl p-2' : ''}
+      `}
+    >
       <div className="flex items-center justify-between mb-3">
         <h3
           className={`font-semibold text-sm sm:text-base text-foreground flex items-center gap-2 ${
