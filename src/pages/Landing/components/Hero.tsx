@@ -12,7 +12,7 @@ import {
   type PointerSensorOptions,
   type SensorDescriptor,
 } from '@dnd-kit/core';
-import { CSS } from '@dnd-kit/utilities';
+
 
 /* ------------------------------------------------------------------ */
 /* Tipos                                                              */
