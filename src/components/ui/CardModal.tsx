@@ -10,6 +10,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ConfirmModal } from '@/components/ui/ConfirmModal';
 import { CardComments } from '@/components/kanban/CardComments';
 import { isNative, pinWidgetCard } from '@/lib/capacitor';
+import { useNotifications } from '@/hooks/useNotifications';
 
 import { TagSelector } from '@/components/ui/TagSelector';
 import type { Category, Profile } from '@/types/database';
@@ -62,6 +63,12 @@ const toLocalDatetimeString = (dateObj: Date | string | null | undefined) => {
 
 export function CardModal({ card, isOpen, onClose, onUpdate, onOptimisticDelete, onCardSave, onPriorityChange, projectCategories = [], projectMembers = [], projectId, canEdit = true, allCards = [], columns = [], initialDate, initialColumnId }: CardModalProps) {
   console.log("CardModal rendering, card prop:", card, "isOpen:", isOpen);
+  const { user } = useAuth();
+  const {
+    notifyPriorityChanged,
+    notifyDueDateExtended,
+    notifyMemberAdded,
+  } = useNotifications();
   const [isLoading, setIsLoading] = useState(false);
   const [saveStatus, setSaveStatus] = useState<'idle' | 'saving' | 'saved'>('idle');
   const descriptionRef = useRef<HTMLTextAreaElement>(null);
@@ -176,6 +183,27 @@ export function CardModal({ card, isOpen, onClose, onUpdate, onOptimisticDelete,
 
       if (card.priority !== data.priority && onPriorityChange) {
         onPriorityChange(card.id);
+        // Notificar prioridade alterada para o responsável do card
+        if (card.project_id && user) {
+          notifyPriorityChanged(
+            card.id,
+            data.title,
+            data.priority,
+            '', // projectName será preenchido pelo trigger se necessário
+            card.project_id,
+            card.created_by || user.id
+          );
+        }
+      }
+
+      // Notificar prazo estendido se a due_date mudou para uma data futura
+      if (card.due_date !== data.due_date && data.due_date && card.project_id && user) {
+        const newDue = new Date(data.due_date);
+        const now = new Date();
+        if (newDue.getTime() > now.getTime() + 24 * 60 * 60 * 1000) {
+          const formattedDate = newDue.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+          notifyDueDateExtended(card.id, data.title, formattedDate, card.project_id);
+        }
       }
 
       onUpdate();
@@ -1103,7 +1131,7 @@ export function CardModal({ card, isOpen, onClose, onUpdate, onOptimisticDelete,
             {/* Comentários e Atividades (Full Width) */}
             {card && (
               <div className="w-full mt-2 pt-6 border-t border-border/50">
-                <CardComments cardId={card.id} canEdit={canEdit} />
+                <CardComments cardId={card.id} canEdit={canEdit} projectId={card.project_id} cardTitle={card.title} />
               </div>
             )}
               

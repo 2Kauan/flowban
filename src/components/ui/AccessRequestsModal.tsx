@@ -3,6 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, Check, Loader2 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { toast } from 'sonner';
+import { useAuth } from '@/contexts/AuthContext';
+import { useNotifications } from '@/hooks/useNotifications';
 
 interface AccessRequestsModalProps {
   isOpen: boolean;
@@ -23,6 +25,8 @@ interface RequestType {
 }
 
 export function AccessRequestsModal({ isOpen, onClose, projectId }: AccessRequestsModalProps) {
+  const { user } = useAuth();
+  const { notifyAccessRequestApproved, notifyAccessRequestRejected } = useNotifications();
   const [requests, setRequests] = useState<RequestType[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [processingId, setProcessingId] = useState<string | null>(null);
@@ -100,8 +104,19 @@ export function AccessRequestsModal({ isOpen, onClose, projectId }: AccessReques
         
         if (memberError) throw memberError;
         toast.success('Acesso concedido com sucesso!');
+        
+        // Notificar o usuário que teve o acesso aprovado
+        if (reqData && user) {
+          await notifyAccessRequestApproved(userId, reqData?.profiles?.name || 'Usuário', projectId);
+        }
       } else {
         toast.success('Solicitação rejeitada.');
+        
+        // Notificar o usuário que teve o acesso rejeitado
+        const reqData = requests.find(r => r.id === requestId);
+        if (reqData && user) {
+          await notifyAccessRequestRejected(userId, reqData?.profiles?.name || 'Usuário', projectId);
+        }
       }
 
       // Remove da lista

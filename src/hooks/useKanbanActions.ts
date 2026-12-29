@@ -1,6 +1,7 @@
 import { supabase } from '@/lib/supabase';
 import { toast } from 'sonner';
 import { useEvent } from './useEvent';
+import { useNotifications } from './useNotifications';
 import type { KanbanColumnType, KanbanCardType } from '@/types/kanban';
 import type { User } from '@supabase/supabase-js';
 import { queueMutation, isNetworkError } from '@/lib/offlineSync';
@@ -34,6 +35,15 @@ export function useKanbanActions({
   refetch,
   onCardCreated
 }: UseKanbanActionsProps) {
+  const {
+    notifyCardMoved,
+    notifyPriorityChanged,
+    notifyCommentAdded,
+    notifyMemberAdded,
+    notifyAccessRequestApproved,
+    notifyAccessRequestRejected,
+    notifySubtaskComplete,
+  } = useNotifications();
 
   const handleColumnsChange = useEvent(async (newColumns: KanbanColumnType[]) => {
     if (!projectId) return;
@@ -153,6 +163,20 @@ export function useKanbanActions({
         old_value: { column_title: sourceCol.title },
         new_value: { column_title: destCol.title }
       });
+
+      // Dispara notificação de card movido para o dono/responsável do card
+      const card = cards.find(c => c.id === cardId);
+      const cardOwnerId = card?.user_id || card?.created_by || user.id;
+      if (card && cardOwnerId !== user.id) {
+        await notifyCardMoved(
+          cardId,
+          card.title,
+          destCol.title,
+          columns.find(c => c.id === projectId)?.title || 'Projeto',
+          projectId,
+          cardOwnerId
+        );
+      }
 
       // Sincroniza imediatamente a mudança de coluna e cor no Google Agenda!
       syncCardToGoogleCalendar(cardId, destColId);

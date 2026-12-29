@@ -130,3 +130,13 @@ export const updateWidgetStats = async (completed: number, pending: number) => {
     }
   }
 };
+
+export const clearWidgetData = async () => {
+  if (isNative) {
+    try {
+      await WidgetUpdatePlugin.clearWidgetData();
+    } catch (e) {
+      console.warn('Failed to clear widget data', e);
+    }
+  }
+};

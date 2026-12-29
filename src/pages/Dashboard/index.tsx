@@ -84,6 +84,7 @@ export default function Dashboard() {
         priority: c.priority || 'low',
         projectId: c.project_id,
         status,
+        due_date: c.due_date || null,
         favorite: c.priority === 'high' // Considera prioridade alta como favorito para exibição
       };
     });

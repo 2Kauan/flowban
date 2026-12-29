@@ -196,6 +196,182 @@ export class NotificationService {
     }
   }
 
+  /* ============================================================
+     NOVOS MÉTODOS DE NOTIFICAÇÃO (Sistema expandido)
+     ============================================================ */
+
+  /**
+   * Notificação: Card movido para outra coluna
+   */
+  static async sendCardMovedNotification(cardId: string, cardTitle: string, destColumn: string, projectName: string, projectId: string, actorId?: string) {
+    await this.sendImmediateNotification(
+      'FlowBan - Tarefa movida',
+      `A tarefa "${cardTitle}" foi movida para a coluna "${destColumn}" no projeto "${projectName}".`,
+      cardId,
+      projectId
+    );
+  }
+
+  /**
+   * Notificação: Prioridade alterada
+   */
+  static async sendPriorityChangeNotification(cardId: string, cardTitle: string, newPriority: string, projectName: string, projectId: string) {
+    await this.sendImmediateNotification(
+      'FlowBan - Prioridade alterada',
+      `A prioridade da tarefa "${cardTitle}" foi alterada para "${newPriority}" no projeto "${projectName}".`,
+      cardId,
+      projectId
+    );
+  }
+
+  /**
+   * Notificação: Prazo em 24 horas
+   */
+  static async sendDue24hNotification(cardId: string, cardTitle: string, projectId: string) {
+    await this.sendImmediateNotification(
+      'FlowBan - Prazo em 24 horas',
+      `Falta 1 dia para o vencimento da tarefa "${cardTitle}".`,
+      cardId,
+      projectId
+    );
+  }
+
+  /**
+   * Notificação: Prazo em 12 horas
+   */
+  static async sendDue12hNotification(cardId: string, cardTitle: string, projectId: string) {
+    await this.sendImmediateNotification(
+      'FlowBan - Prazo em 12 horas',
+      `Faltam 12 horas para o vencimento da tarefa "${cardTitle}".`,
+      cardId,
+      projectId
+    );
+  }
+
+  /**
+   * Notificação: Prazo em 2 horas
+   */
+  static async sendDue2hNotification(cardId: string, cardTitle: string, projectId: string) {
+    await this.sendImmediateNotification(
+      'FlowBan - Prazo em 2 horas',
+      `Faltam 2 horas para o vencimento da tarefa "${cardTitle}".`,
+      cardId,
+      projectId
+    );
+  }
+
+  /**
+   * Notificação: Tarefa atrasada (overdue)
+   */
+  static async sendOverdueNotification(cardId: string, cardTitle: string, projectId: string) {
+    await this.sendImmediateNotification(
+      'FlowBan - Tarefa atrasada',
+      `A tarefa "${cardTitle}" está com o prazo vencido.`,
+      cardId,
+      projectId
+    );
+  }
+
+  /**
+   * Notificação: Prazo estendido
+   */
+  static async sendDueDateExtendedNotification(cardId: string, cardTitle: string, newDueDate: string, projectId: string) {
+    await this.sendImmediateNotification(
+      'FlowBan - Prazo estendido',
+      `O prazo da tarefa "${cardTitle}" foi alterado para ${newDueDate}.`,
+      cardId,
+      projectId
+    );
+  }
+
+  /**
+   * Notificação: Novo membro adicionado ao projeto
+   */
+  static async sendMemberAddedNotification(memberId: string, memberName: string, projectName: string, projectId: string) {
+    await this.sendImmediateNotification(
+      'FlowBan - Novo membro',
+      `${memberName} foi adicionado ao projeto "${projectName}".`,
+      undefined,
+      projectId
+    );
+  }
+
+  /**
+   * Notificação: Comentário adicionado em um card
+   */
+  static async sendCommentAddedNotification(cardId: string, cardTitle: string, commenterName: string, projectId: string) {
+    await this.sendImmediateNotification(
+      'FlowBan - Novo comentário',
+      `${commenterName} comentou na tarefa "${cardTitle}".`,
+      cardId,
+      projectId
+    );
+  }
+
+  /**
+   * Notificação: Solicitação de acesso aprovada
+   */
+  static async sendAccessRequestApprovedNotification(userId: string, projectName: string, projectId: string) {
+    await this.sendImmediateNotification(
+      'FlowBan - Acesso aprovado',
+      `Sua solicitação de acesso ao projeto "${projectName}" foi aprovada.`,
+      undefined,
+      projectId
+    );
+  }
+
+  /**
+   * Notificação: Solicitação de acesso rejeitada
+   */
+  static async sendAccessRequestRejectedNotification(userId: string, projectName: string, projectId: string) {
+    await this.sendImmediateNotification(
+      'FlowBan - Acesso rejeitado',
+      `Sua solicitação de acesso ao projeto "${projectName}" foi rejeitada.`,
+      undefined,
+      projectId
+    );
+  }
+
+  /**
+   * Notificação: Limite de projeto gratuito atingido
+   */
+  static async sendFreeLimitReachedNotification(projectName: string, projectId: string) {
+    await this.sendImmediateNotification(
+      'FlowBan - Limite atingido',
+      `Você atingiu o limite de projetos gratuitos no projeto "${projectName}".`,
+      undefined,
+      projectId
+    );
+  }
+
+  /**
+   * Notificação: Falha de sincronização offline
+   */
+  static async sendOfflineSyncFailedNotification(itemType: string, itemTitle: string, projectId?: string) {
+    await this.sendImmediateNotification(
+      'FlowBan - Sincronização offline falhou',
+      `Não foi possível sincronizar "${itemType}: ${itemTitle}". Tente novamente quando estiver online.`,
+      undefined,
+      projectId
+    );
+  }
+
+  /**
+   * Notificação: Sub-tarefa concluída
+   */
+  static async sendSubtaskCompleteNotification(subtaskId: string, subtaskTitle: string, parentCardTitle: string, projectId: string) {
+    await this.sendImmediateNotification(
+      'FlowBan - Sub-tarefa concluída',
+      `A sub-tarefa "${subtaskTitle}" da tarefa "${parentCardTitle}" foi concluída.`,
+      subtaskId,
+      projectId
+    );
+  }
+
+  /* ============================================================
+     FIM DOS NOVOS MÉTODOS
+     ============================================================ */
+
   /**
    * Registra o ouvinte para quando o usuário tocar na notificação no aplicativo móvel
    */

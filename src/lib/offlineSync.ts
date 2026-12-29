@@ -1,5 +1,6 @@
 import { supabase } from '@/lib/supabase';
 import { toast } from 'sonner';
+import { NotificationService } from '@/services/notifications/notificationService';
 
 const SYNC_QUEUE_KEY = 'flowban_sync_queue';
 const CACHE_PREFIX = 'flowban_board_cache_';
@@ -188,5 +189,16 @@ export const processSyncQueue = async () => {
 
   if (successfulSyncs > 0) {
     toast.success(`${successfulSyncs} alterações sincronizadas com a nuvem com sucesso!`);
+  }
+
+  // Notificar falhas de sincronização offline
+  if (failedItems.length > 0) {
+    for (const item of failedItems) {
+      await NotificationService.sendOfflineSyncFailedNotification(
+        item.table,
+        item.payload?.title || item.payload?.name || item.id,
+        item.payload?.project_id
+      );
+    }
   }
 };

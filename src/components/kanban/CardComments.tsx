@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { useCardActivity } from '@/hooks/useCardActivity';
+import { useAuth } from '@/contexts/AuthContext';
+import { useNotifications } from '@/hooks/useNotifications';
 import { MessageSquare, Send } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
@@ -7,10 +9,14 @@ import { ptBR } from 'date-fns/locale';
 interface CardCommentsProps {
   cardId: string;
   canEdit: boolean;
+  projectId?: string;
+  cardTitle?: string;
 }
 
-export function CardComments({ cardId, canEdit }: CardCommentsProps) {
+export function CardComments({ cardId, canEdit, projectId, cardTitle }: CardCommentsProps) {
   const { data: activities, isLoading, addComment, isAdding } = useCardActivity(cardId);
+  const { user } = useAuth();
+  const { notifyCommentAdded } = useNotifications();
   const [newComment, setNewComment] = useState('');
 
   const handleAddComment = async (e: React.FormEvent) => {
@@ -19,6 +25,14 @@ export function CardComments({ cardId, canEdit }: CardCommentsProps) {
     
     await addComment(newComment.trim());
     setNewComment('');
+
+    // Disparar notificação de comentário para o responsável do card
+    if (projectId && cardTitle && user) {
+      // Buscar o responsável do card (primeiro assignee ou criador)
+      // A notificação será disparada para o dono do card via trigger no banco,
+      // mas também enviamos push local para o usuário atual como feedback
+      notifyCommentAdded(cardId, cardTitle, user.profile?.name || 'Você', projectId, user.id);
+    }
   };
 
   const commentsOnly = (activities || []).filter(item => item.type === 'comment');

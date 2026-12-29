@@ -10,6 +10,7 @@ import { touchProject } from '@/utils/recentProjects';
 import { useQueryClient } from '@tanstack/react-query';
 import { motion, AnimatePresence } from 'framer-motion';
 import { isNetworkError, addProjectToCache, queueMutation, cacheBoardData } from '@/lib/offlineSync';
+import { useNotifications } from '@/hooks/useNotifications';
 
 const projectSchema = z.object({
   name: z.string().min(3, 'O nome deve ter pelo menos 3 caracteres'),
@@ -43,6 +44,7 @@ const isValidCPF = (cpf: string) => {
 export function CreateProjectModal({ isOpen, onClose, onSuccess }: CreateProjectModalProps) {
   const { user } = useAuth();
   const queryClient = useQueryClient();
+  const { notifyFreeLimitReached } = useNotifications();
   const [isLoading, setIsLoading] = useState(false);
   const [showPayment, setShowPayment] = useState(false);
   const [paymentData, setPaymentData] = useState<{ id: string; pixQrCode: string | null; invoiceUrl: string | null; pixEncodedImage?: string | null } | null>(null);
@@ -86,7 +88,12 @@ export function CreateProjectModal({ isOpen, onClose, onSuccess }: CreateProject
         const canCreateFree = freeProjects === 0 && profile?.free_slot_consumed === false;
         const canCreatePremium = (premiumProjects || 0) < totalPurchasedSlots;
 
-        setRequiresPayment(!canCreateFree && !canCreatePremium);
+        const newRequiresPayment = !canCreateFree && !canCreatePremium;
+        setRequiresPayment(newRequiresPayment);
+
+        if (newRequiresPayment && user) {
+          notifyFreeLimitReached(profile?.name || 'Projeto', user.id);
+        }
       } catch (e) {
         console.error("Error checking slots:", e);
       } finally {

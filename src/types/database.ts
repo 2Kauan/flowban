@@ -4,7 +4,25 @@ export type CardPriority = 'low' | 'medium' | 'high' | 'urgent';
 export type PaymentMethod = 'pix' | 'credit_card';
 export type PaymentStatus = 'pending' | 'confirmed' | 'failed';
 export type ProjectPermission = 'owner' | 'editor' | 'viewer' | 'admin' | 'client';
-export type NotificationType = 'project_invite' | 'mention' | 'system';
+export type NotificationType = 
+  | 'project_invite' 
+  | 'mention' 
+  | 'system' 
+  | 'card_move' 
+  | 'subtask_complete' 
+  | 'priority_change' 
+  | 'due_24h' 
+  | 'due_12h' 
+  | 'due_2h' 
+  | 'overdue' 
+  | 'due_extended' 
+  | 'member_added' 
+  | 'comment_added' 
+  | 'access_request_approved' 
+  | 'access_request_rejected' 
+  | 'weekly_summary' 
+  | 'free_limit_reached' 
+  | 'offline_sync_failed';
 
 export interface Profile {
   id: string;

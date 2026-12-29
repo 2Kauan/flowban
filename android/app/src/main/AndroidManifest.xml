@@ -48,7 +48,29 @@
             </intent-filter>
         </activity>
 
-        <!-- Android Widget Provider -->
+        <!-- Widget Action Receiver (cliques nos botões dos widgets) -->
+        <receiver
+            android:name=".WidgetActionReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.flowban.app.action.REFRESH_WIDGET" />
+                <action android:name="com.flowban.app.action.TOGGLE_TASK" />
+                <action android:name="com.flowban.app.action.CREATE_TASK" />
+                <action android:name="com.flowban.app.action.SET_PRIORITY" />
+                <action android:name="com.flowban.app.action.OPEN_APP" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Boot Receiver para re-agendar WorkManager após reinicialização -->
+        <receiver
+            android:name=".BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Tasks Widget Provider -->
         <receiver
             android:name=".TasksWidgetProvider"
             android:exported="true">
@@ -72,9 +94,63 @@
                 android:resource="@xml/card_widget_info" />
         </receiver>
 
-        <!-- Widget ListView RemoteViews Service -->
+        <!-- Today Agenda Widget Provider -->
+        <receiver
+            android:name=".TodayAgendaWidgetProvider"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/today_agenda_widget_info" />
+        </receiver>
+
+        <!-- Progress Widget Provider -->
+        <receiver
+            android:name=".ProgressWidgetProvider"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/progress_widget_info" />
+        </receiver>
+
+        <!-- Kanban Widget Provider -->
+        <receiver
+            android:name=".KanbanWidgetProvider"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/kanban_widget_info" />
+        </receiver>
+
+        <!-- Add Task Widget Provider -->
+        <receiver
+            android:name=".AddTaskWidgetProvider"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/add_task_widget_info" />
+        </receiver>
+
+        <!-- Widget ListView RemoteViews Service (Tasks) -->
         <service
             android:name=".TasksWidgetService"
+            android:permission="android.permission.BIND_REMOTEVIEWS"
+            android:exported="false" />
+
+        <!-- Widget ListView RemoteViews Service (Today Agenda) -->
+        <service
+            android:name=".TodayAgendaWidgetService"
             android:permission="android.permission.BIND_REMOTEVIEWS"
             android:exported="false" />
 
@@ -87,6 +163,17 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths"></meta-data>
         </provider>
+
+        <!-- WorkManager Initialization -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false">
+            <meta-data
+                android:name="androidx.work.WorkManagerInitializer"
+                android:value="false" />
+        </provider>
+
     </application>
 
     <!-- Permissions -->
@@ -97,4 +184,5 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
+
 </manifest>

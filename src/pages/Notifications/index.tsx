@@ -2,13 +2,38 @@ import { useState, useEffect } from 'react';
 import { supabase, createUniqueChannel } from '@/lib/supabase';
 import { useAuth } from '@/contexts/AuthContext';
 import type { Notification } from '@/types/database';
-import { Bell, Check, Trash2, ArrowRight } from 'lucide-react';
+import { Bell, Check, Trash2, ArrowRight, AlertCircle, Clock, CheckCircle2, Users, ArrowMoveRight, Flag } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { toast } from 'sonner';
 import { Link } from 'react-router-dom';
 import { Sidebar } from '@/components/layout/Sidebar';
 import { TopHeader } from '@/components/layout/TopHeader';
+
+const TYPE_LABELS: Record<string, { label: string; icon: React.ComponentType<{ size?: number }>; color: string }> = {
+  project_invite: { label: 'Projeto', icon: Users, color: 'text-primary' },
+  mention: { label: 'Menção', icon: AlertCircle, color: 'text-warning' },
+  system: { label: 'Sistema', icon: Bell, color: 'text-muted-foreground' },
+  card_move: { label: 'Movido', icon: ArrowMoveRight, color: 'text-primary' },
+  subtask_complete: { label: 'Sub-tarefa', icon: CheckCircle2, color: 'text-success' },
+  priority_change: { label: 'Prioridade', icon: Flag, color: 'text-warning' },
+  due_24h: { label: '24h', icon: Clock, color: 'text-warning' },
+  due_12h: { label: '12h', icon: Clock, color: 'text-warning' },
+  due_2h: { label: '2h', icon: Clock, color: 'text-destructive' },
+  overdue: { label: 'Atrasado', icon: AlertCircle, color: 'text-destructive' },
+  due_extended: { label: 'Prazo estendido', icon: Clock, color: 'text-primary' },
+  member_added: { label: 'Membro', icon: Users, color: 'text-primary' },
+  comment_added: { label: 'Comentário', icon: AlertCircle, color: 'text-primary' },
+  access_request_approved: { label: 'Acesso aprovado', icon: CheckCircle2, color: 'text-success' },
+  access_request_rejected: { label: 'Acesso rejeitado', icon: AlertCircle, color: 'text-destructive' },
+  weekly_summary: { label: 'Resumo semanal', icon: Bell, color: 'text-primary' },
+  free_limit_reached: { label: 'Limite gratuito', icon: Flag, color: 'text-destructive' },
+  offline_sync_failed: { label: 'Offline', icon: AlertCircle, color: 'text-destructive' },
+};
+
+function getTypeInfo(type: string) {
+  return TYPE_LABELS[type] || TYPE_LABELS.system;
+}
 
 export default function Notifications() {
   const { user } = useAuth();
@@ -155,62 +180,72 @@ export default function Notifications() {
               <p className="text-muted-foreground mt-1">Quando algo importante acontecer, avisaremos você aqui.</p>
             </div>
           ) : (
-            notifications.map((notification) => (
-              <div
-                key={notification.id}
-                className={`bg-card border ${notification.is_read ? 'border-border' : 'border-primary/50'} rounded-xl p-5 flex items-start gap-4 transition-all hover:shadow-md group`}
-              >
-                <div className={`mt-1 p-2 rounded-full ${notification.is_read ? 'bg-muted text-muted-foreground' : 'bg-primary/10 text-primary'}`}>
-                  <Bell className="h-5 w-5" />
-                </div>
-                
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center justify-between gap-4 mb-1">
-                    <h4 className={`font-semibold ${notification.is_read ? 'text-foreground/80' : 'text-foreground'}`}>
-                      {notification.title}
-                    </h4>
-                    <span className="text-xs text-muted-foreground whitespace-nowrap">
-                      {formatDistanceToNow(new Date(notification.created_at), { addSuffix: true, locale: ptBR })}
-                    </span>
+            notifications.map((notification) => {
+              const typeInfo = getTypeInfo(notification.type);
+              const TypeIcon = typeInfo.icon;
+              return (
+                <div
+                  key={notification.id}
+                  className={`bg-card border ${notification.is_read ? 'border-border' : 'border-primary/50'} rounded-xl p-5 flex items-start gap-4 transition-all hover:shadow-md group`}
+                >
+                  <div className={`mt-1 p-2 rounded-full ${notification.is_read ? 'bg-muted text-muted-foreground' : `bg-${typeInfo.color.replace('text-', '').replace('-foreground', '')}/10 text-${typeInfo.color.replace('text-', '')}`}`}>
+                    <TypeIcon className="h-5 w-5" />
                   </div>
-                  <p className="text-muted-foreground text-sm mb-3">
-                    {notification.message}
-                  </p>
                   
-                  <div className="flex items-center gap-3">
-                    {notification.link && (
-                      <Link
-                        to={notification.link}
-                        onClick={() => !notification.is_read && markAsRead(notification.id)}
-                        className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
-                      >
-                        Visualizar
-                        <ArrowRight className="h-4 w-4" />
-                      </Link>
-                    )}
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center justify-between gap-4 mb-1">
+                      <div className="flex items-center gap-2">
+                        <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${notification.is_read ? 'bg-muted text-muted-foreground' : `bg-${typeInfo.color.replace('text-', '').replace('-foreground', '')}/10 text-${typeInfo.color.replace('text-', '')}`}`}>
+                          {typeInfo.label}
+                        </span>
+                        <h4 className={`font-semibold ${notification.is_read ? 'text-foreground/80' : 'text-foreground'}`}>
+                          {notification.title}
+                        </h4>
+                      </div>
+                      <span className="text-xs text-muted-foreground whitespace-nowrap">
+                        {formatDistanceToNow(new Date(notification.created_at), { addSuffix: true, locale: ptBR })}
+                      </span>
+                    </div>
+                    <p className="text-muted-foreground text-sm mb-3">
+                      {notification.message}
+                    </p>
+                    
+                    <div className="flex items-center gap-3">
+                      {notification.link && (
+                        <Link
+                          to={notification.link}
+                          onClick={() => !notification.is_read && markAsRead(notification.id)}
+                          className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+                        >
+                          Visualizar
+                          <ArrowRight className="h-4 w-4" />
+                        </Link>
+                      )}
+                    </div>
                   </div>
-                </div>
 
-                <div className="flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                  {!notification.is_read && (
+                  <div className="flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                    {!notification.is_read && (
+                      <button
+                        onClick={() => markAsRead(notification.id)}
+                        className="p-1.5 text-muted-foreground hover:text-primary hover:bg-primary/10 rounded-md transition-colors"
+                        title="Marcar como lida"
+                      >
+                        <Check className="h-4 w-4" />
+                      </button>
+                    )}
                     <button
-                      onClick={() => markAsRead(notification.id)}
-                      className="p-1.5 text-muted-foreground hover:text-primary hover:bg-primary/10 rounded-md transition-colors"
-                      title="Marcar como lida"
+                      onClick={() => deleteNotification(notification.id)}
+                      className="p-1.5 text-muted-foreground hover:text-destructive hover:bg-destructive/10 rounded-md transition-colors"
+                      title="Excluir"
                     >
-                      <Check className="h-4 w-4" />
+                      <Trash2 className="h-4 w-4" />
                     </button>
-                  )}
-                  <button
-                    onClick={() => deleteNotification(notification.id)}
-                    className="p-1.5 text-muted-foreground hover:text-destructive hover:bg-destructive/10 rounded-md transition-colors"
-                    title="Excluir"
-                  >
-                    <Trash2 className="h-4 w-4" />
-                  </button>
+                  </div>
                 </div>
               </div>
-            ))
+            );
+            })
           )}
         </div>
       </div>
