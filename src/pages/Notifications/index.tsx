@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { supabase, createUniqueChannel } from '@/lib/supabase';
 import { useAuth } from '@/contexts/AuthContext';
 import type { Notification } from '@/types/database';
-import { Bell, Check, Trash2, ArrowRight, AlertCircle, Clock, CheckCircle2, Users, ArrowMoveRight, Flag } from 'lucide-react';
+import { Bell, Check, Trash2, ArrowRight, AlertCircle, Clock, CheckCircle2, Users, Flag } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { toast } from 'sonner';
@@ -14,7 +14,7 @@ const TYPE_LABELS: Record<string, { label: string; icon: React.ComponentType<{ s
   project_invite: { label: 'Projeto', icon: Users, color: 'text-primary' },
   mention: { label: 'Menção', icon: AlertCircle, color: 'text-warning' },
   system: { label: 'Sistema', icon: Bell, color: 'text-muted-foreground' },
-  card_move: { label: 'Movido', icon: ArrowMoveRight, color: 'text-primary' },
+  card_move: { label: 'Movido', icon: ArrowRight, color: 'text-primary' },
   subtask_complete: { label: 'Sub-tarefa', icon: CheckCircle2, color: 'text-success' },
   priority_change: { label: 'Prioridade', icon: Flag, color: 'text-warning' },
   due_24h: { label: '24h', icon: Clock, color: 'text-warning' },
@@ -179,78 +179,92 @@ export default function Notifications() {
               <h3 className="text-lg font-medium text-foreground">Nenhuma notificação</h3>
               <p className="text-muted-foreground mt-1">Quando algo importante acontecer, avisaremos você aqui.</p>
             </div>
-          ) : (
-            notifications.map((notification) => {
-              const typeInfo = getTypeInfo(notification.type);
-              const TypeIcon = typeInfo.icon;
-              return (
-                <div
-                  key={notification.id}
-                  className={`bg-card border ${notification.is_read ? 'border-border' : 'border-primary/50'} rounded-xl p-5 flex items-start gap-4 transition-all hover:shadow-md group`}
-                >
-                  <div className={`mt-1 p-2 rounded-full ${notification.is_read ? 'bg-muted text-muted-foreground' : `bg-${typeInfo.color.replace('text-', '').replace('-foreground', '')}/10 text-${typeInfo.color.replace('text-', '')}`}`}>
-                    <TypeIcon className="h-5 w-5" />
-                  </div>
-                  
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between gap-4 mb-1">
-                      <div className="flex items-center gap-2">
-                        <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${notification.is_read ? 'bg-muted text-muted-foreground' : `bg-${typeInfo.color.replace('text-', '').replace('-foreground', '')}/10 text-${typeInfo.color.replace('text-', '')}`}`}>
-                          {typeInfo.label}
-                        </span>
-                        <h4 className={`font-semibold ${notification.is_read ? 'text-foreground/80' : 'text-foreground'}`}>
-                          {notification.title}
-                        </h4>
-                      </div>
-                      <span className="text-xs text-muted-foreground whitespace-nowrap">
-                        {formatDistanceToNow(new Date(notification.created_at), { addSuffix: true, locale: ptBR })}
-                      </span>
-                    </div>
-                    <p className="text-muted-foreground text-sm mb-3">
-                      {notification.message}
-                    </p>
-                    
-                    <div className="flex items-center gap-3">
-                      {notification.link && (
-                        <Link
-                          to={notification.link}
-                          onClick={() => !notification.is_read && markAsRead(notification.id)}
-                          className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
-                        >
-                          Visualizar
-                          <ArrowRight className="h-4 w-4" />
-                        </Link>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                    {!notification.is_read && (
-                      <button
-                        onClick={() => markAsRead(notification.id)}
-                        className="p-1.5 text-muted-foreground hover:text-primary hover:bg-primary/10 rounded-md transition-colors"
-                        title="Marcar como lida"
-                      >
-                        <Check className="h-4 w-4" />
-                      </button>
-                    )}
-                    <button
-                      onClick={() => deleteNotification(notification.id)}
-                      className="p-1.5 text-muted-foreground hover:text-destructive hover:bg-destructive/10 rounded-md transition-colors"
-                      title="Excluir"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </button>
-                  </div>
-                </div>
-              </div>
-            );
-            })
-          )}
+          ) : notifications.map((notification) => (
+            <NotificationItem
+              key={notification.id}
+              notification={notification}
+              markAsRead={markAsRead}
+              deleteNotification={deleteNotification}
+            />
+          ))}
         </div>
       </div>
     </div>
     </main>
-  </div>
+    </div>
+  );
+}
+
+function NotificationItem({
+  notification,
+  markAsRead,
+  deleteNotification,
+}: {
+  notification: Notification;
+  markAsRead: (id: string) => void;
+  deleteNotification: (id: string) => void;
+}) {
+  const typeInfo = getTypeInfo(notification.type);
+  const TypeIcon = typeInfo.icon;
+
+  return (
+    <div
+      className={`bg-card border ${notification.is_read ? 'border-border' : 'border-primary/50'} rounded-xl p-5 flex items-start gap-4 transition-all hover:shadow-md group`}
+    >
+      <div className={`mt-1 p-2 rounded-full ${notification.is_read ? 'bg-muted text-muted-foreground' : `bg-${typeInfo.color.replace('text-', '').replace('-foreground', '')}/10 text-${typeInfo.color.replace('text-', '')}`}`}>
+        <TypeIcon size={5} />
+      </div>
+
+      <div className="flex-1 min-w-0">
+        <div className="flex items-center justify-between gap-4 mb-1">
+          <div className="flex items-center gap-2">
+            <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${notification.is_read ? 'bg-muted text-muted-foreground' : `bg-${typeInfo.color.replace('text-', '').replace('-foreground', '')}/10 text-${typeInfo.color.replace('text-', '')}`}`}>
+              {typeInfo.label}
+            </span>
+            <h4 className={`font-semibold ${notification.is_read ? 'text-foreground/80' : 'text-foreground'}`}>
+              {notification.title}
+            </h4>
+          </div>
+          <span className="text-xs text-muted-foreground whitespace-nowrap">
+            {formatDistanceToNow(new Date(notification.created_at), { addSuffix: true, locale: ptBR })}
+          </span>
+        </div>
+        <p className="text-muted-foreground text-sm mb-3">
+          {notification.message}
+        </p>
+
+        <div className="flex items-center gap-3">
+          {notification.link && (
+            <Link
+              to={notification.link}
+              onClick={() => !notification.is_read && markAsRead(notification.id)}
+              className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+            >
+              Visualizar
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          )}
+        </div>
+      </div>
+
+      <div className="flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+        {!notification.is_read && (
+          <button
+            onClick={() => markAsRead(notification.id)}
+            className="p-1.5 text-muted-foreground hover:text-primary hover:bg-primary/10 rounded-md transition-colors"
+            title="Marcar como lida"
+          >
+            <Check className="h-4 w-4" />
+          </button>
+        )}
+        <button
+          onClick={() => deleteNotification(notification.id)}
+          className="p-1.5 text-muted-foreground hover:text-destructive hover:bg-destructive/10 rounded-md transition-colors"
+          title="Excluir"
+        >
+          <Trash2 className="h-4 w-4" />
+        </button>
+      </div>
+    </div>
   );
 }

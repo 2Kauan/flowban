@@ -67,7 +67,6 @@ export function CardModal({ card, isOpen, onClose, onUpdate, onOptimisticDelete,
   const {
     notifyPriorityChanged,
     notifyDueDateExtended,
-    notifyMemberAdded,
   } = useNotifications();
   const [isLoading, setIsLoading] = useState(false);
   const [saveStatus, setSaveStatus] = useState<'idle' | 'saving' | 'saved'>('idle');
@@ -75,7 +74,6 @@ export function CardModal({ card, isOpen, onClose, onUpdate, onOptimisticDelete,
   const [checklists, setChecklists] = useState<Checklist[]>([]);
   const [localTags, setLocalTags] = useState<Category[]>([]);
   const [localAssignees, setLocalAssignees] = useState<Profile[]>([]);
-  const { user } = useAuth();
   const [newItemText, setNewItemText] = useState('');
   const [newSubtaskTitle, setNewSubtaskTitle] = useState('');
   const [isPriorityOpen, setIsPriorityOpen] = useState(false);

@@ -35,15 +35,7 @@ export function useKanbanActions({
   refetch,
   onCardCreated
 }: UseKanbanActionsProps) {
-  const {
-    notifyCardMoved,
-    notifyPriorityChanged,
-    notifyCommentAdded,
-    notifyMemberAdded,
-    notifyAccessRequestApproved,
-    notifyAccessRequestRejected,
-    notifySubtaskComplete,
-  } = useNotifications();
+  const { notifyCardMoved } = useNotifications();
 
   const handleColumnsChange = useEvent(async (newColumns: KanbanColumnType[]) => {
     if (!projectId) return;
@@ -166,7 +158,7 @@ export function useKanbanActions({
 
       // Dispara notificação de card movido para o dono/responsável do card
       const card = cards.find(c => c.id === cardId);
-      const cardOwnerId = card?.user_id || card?.created_by || user.id;
+      const cardOwnerId = card?.created_by || user.id;
       if (card && cardOwnerId !== user.id) {
         await notifyCardMoved(
           cardId,

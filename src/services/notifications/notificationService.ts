@@ -203,7 +203,7 @@ export class NotificationService {
   /**
    * Notificação: Card movido para outra coluna
    */
-  static async sendCardMovedNotification(cardId: string, cardTitle: string, destColumn: string, projectName: string, projectId: string, actorId?: string) {
+  static async sendCardMovedNotification(cardId: string, cardTitle: string, destColumn: string, projectName: string, projectId: string) {
     await this.sendImmediateNotification(
       'FlowBan - Tarefa movida',
       `A tarefa "${cardTitle}" foi movida para a coluna "${destColumn}" no projeto "${projectName}".`,
@@ -287,7 +287,7 @@ export class NotificationService {
   /**
    * Notificação: Novo membro adicionado ao projeto
    */
-  static async sendMemberAddedNotification(memberId: string, memberName: string, projectName: string, projectId: string) {
+  static async sendMemberAddedNotification(memberName: string, projectName: string, projectId: string) {
     await this.sendImmediateNotification(
       'FlowBan - Novo membro',
       `${memberName} foi adicionado ao projeto "${projectName}".`,
@@ -311,7 +311,7 @@ export class NotificationService {
   /**
    * Notificação: Solicitação de acesso aprovada
    */
-  static async sendAccessRequestApprovedNotification(userId: string, projectName: string, projectId: string) {
+  static async sendAccessRequestApprovedNotification(projectName: string, projectId: string) {
     await this.sendImmediateNotification(
       'FlowBan - Acesso aprovado',
       `Sua solicitação de acesso ao projeto "${projectName}" foi aprovada.`,
@@ -323,7 +323,7 @@ export class NotificationService {
   /**
    * Notificação: Solicitação de acesso rejeitada
    */
-  static async sendAccessRequestRejectedNotification(userId: string, projectName: string, projectId: string) {
+  static async sendAccessRequestRejectedNotification(projectName: string, projectId: string) {
     await this.sendImmediateNotification(
       'FlowBan - Acesso rejeitado',
       `Sua solicitação de acesso ao projeto "${projectName}" foi rejeitada.`,

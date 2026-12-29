@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/contexts/AuthContext';
 import { NotificationService } from '@/services/notifications/notificationService';
@@ -96,9 +96,7 @@ export function useNotificationScheduler() {
 
           // --- Atrasado (overdue) ---
           if (diffMs < 0) {
-            const absHours = Math.abs(diffHours);
             // Alerta de atrasado uma vez por dia (a cada 24h)
-            const key = `overdue_${card.id}`;
             const lastAlertStr = localStorage.getItem(`last_overdue_${card.id}`);
             const lastAlert = lastAlertStr ? new Date(lastAlertStr) : null;
             const dayHasPassed = !lastAlert || (now.getTime() - lastAlert.getTime() > 24 * 60 * 60 * 1000);

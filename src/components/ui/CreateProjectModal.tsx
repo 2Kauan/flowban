@@ -92,7 +92,7 @@ export function CreateProjectModal({ isOpen, onClose, onSuccess }: CreateProject
         setRequiresPayment(newRequiresPayment);
 
         if (newRequiresPayment && user) {
-          notifyFreeLimitReached(profile?.name || 'Projeto', user.id);
+          notifyFreeLimitReached(user.user_metadata?.name || 'Projeto', user.id);
         }
       } catch (e) {
         console.error("Error checking slots:", e);

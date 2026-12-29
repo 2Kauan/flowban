@@ -31,7 +31,7 @@ export function CardComments({ cardId, canEdit, projectId, cardTitle }: CardComm
       // Buscar o responsável do card (primeiro assignee ou criador)
       // A notificação será disparada para o dono do card via trigger no banco,
       // mas também enviamos push local para o usuário atual como feedback
-      notifyCommentAdded(cardId, cardTitle, user.profile?.name || 'Você', projectId, user.id);
+      notifyCommentAdded(cardId, cardTitle, user.user_metadata?.name || 'Você', projectId, user.id);
     }
   };
 

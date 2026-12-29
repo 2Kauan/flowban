@@ -8,9 +8,6 @@ export function useNotifications() {
 
   /**
    * Insere uma notificação no banco (via Supabase) e dispara push local se o usuário estiver online.
-   * A inserção é feita diretamente na tabela, pois os RLS permitem o insert server-side.
-   * Para client-side, usamos uma função RPC ou insert direto com service_role (se disponível).
-   * Aqui usamos insert direto confiando que o RLS permite (ou será ajustado no Supabase).
    */
   const createNotification = async ({
     userId,
@@ -60,22 +57,23 @@ export function useNotifications() {
      ============================================================ */
 
   /** Membro adicionado ao projeto */
-  notifyMemberAdded = async (memberId: string, memberName: string, projectName: string, projectId: string) => {
-    await this.createNotification({
+  const notifyMemberAdded = async (memberId: string, memberName: string, projectName: string, projectId: string) => {
+    const actorName = user?.user_metadata?.name || 'Alguém';
+    await createNotification({
       userId: memberId,
       actorId: user?.id ?? null,
       projectId,
       type: 'member_added',
       title: 'Você foi adicionado a um projeto',
-      message: `${user?.profile?.name || 'Alguém'} adicionou você ao projeto "${projectName}".`,
+      message: `${actorName} adicionou você ao projeto "${projectName}".`,
       link: `/project/${projectId}`,
     });
-    await NotificationService.sendMemberAddedNotification(memberId, memberName, projectName, projectId);
+    await NotificationService.sendMemberAddedNotification(memberName, projectName, projectId);
   };
 
   /** Comentário adicionado em um card */
-  notifyCommentAdded = async (cardId: string, cardTitle: string, commenterName: string, projectId: string, targetUserId: string) => {
-    await this.createNotification({
+  const notifyCommentAdded = async (cardId: string, cardTitle: string, commenterName: string, projectId: string, targetUserId: string) => {
+    await createNotification({
       userId: targetUserId,
       actorId: user?.id ?? null,
       projectId,
@@ -88,8 +86,8 @@ export function useNotifications() {
   };
 
   /** Solicitação de acesso aprovada */
-  notifyAccessRequestApproved = async (userId: string, projectName: string, projectId: string) => {
-    await this.createNotification({
+  const notifyAccessRequestApproved = async (userId: string, projectName: string, projectId: string) => {
+    await createNotification({
       userId,
       actorId: user?.id ?? null,
       projectId,
@@ -98,12 +96,12 @@ export function useNotifications() {
       message: `Sua solicitação de acesso ao projeto "${projectName}" foi aprovada.`,
       link: `/project/${projectId}`,
     });
-    await NotificationService.sendAccessRequestApprovedNotification(userId, projectName, projectId);
+    await NotificationService.sendAccessRequestApprovedNotification(projectName, projectId);
   };
 
   /** Solicitação de acesso rejeitada */
-  notifyAccessRequestRejected = async (userId: string, projectName: string, projectId: string) => {
-    await this.createNotification({
+  const notifyAccessRequestRejected = async (userId: string, projectName: string, projectId: string) => {
+    await createNotification({
       userId,
       actorId: user?.id ?? null,
       projectId,
@@ -112,7 +110,7 @@ export function useNotifications() {
       message: `Sua solicitação de acesso ao projeto "${projectName}" foi rejeitada.`,
       link: `/project/${projectId}`,
     });
-    await NotificationService.sendAccessRequestRejectedNotification(userId, projectName, projectId);
+    await NotificationService.sendAccessRequestRejectedNotification(projectName, projectId);
   };
 
   /* ============================================================
@@ -120,36 +118,38 @@ export function useNotifications() {
      ============================================================ */
 
   /** Card movido para outra coluna */
-  notifyCardMoved = async (cardId: string, cardTitle: string, destColumn: string, projectName: string, projectId: string, targetUserId: string) => {
-    await this.createNotification({
+  const notifyCardMoved = async (cardId: string, cardTitle: string, destColumn: string, projectName: string, projectId: string, targetUserId: string) => {
+    const actorName = user?.user_metadata?.name || 'Alguém';
+    await createNotification({
       userId: targetUserId,
       actorId: user?.id ?? null,
       projectId,
       type: 'card_move',
       title: 'Tarefa movida',
-      message: `${user?.profile?.name || 'Alguém'} moveu a tarefa "${cardTitle}" para a coluna "${destColumn}" no projeto "${projectName}".`,
+      message: `${actorName} moveu a tarefa "${cardTitle}" para a coluna "${destColumn}" no projeto "${projectName}".`,
       link: `/project/${projectId}?card=${cardId}`,
     });
     await NotificationService.sendCardMovedNotification(cardId, cardTitle, destColumn, projectName, projectId);
   };
 
   /** Prioridade alterada */
-  notifyPriorityChanged = async (cardId: string, cardTitle: string, newPriority: string, projectName: string, projectId: string, targetUserId: string) => {
-    await this.createNotification({
+  const notifyPriorityChanged = async (cardId: string, cardTitle: string, newPriority: string, projectName: string, projectId: string, targetUserId: string) => {
+    const actorName = user?.user_metadata?.name || 'Alguém';
+    await createNotification({
       userId: targetUserId,
       actorId: user?.id ?? null,
       projectId,
       type: 'priority_change',
       title: 'Prioridade alterada',
-      message: `${user?.profile?.name || 'Alguém'} alterou a prioridade da tarefa "${cardTitle}" para "${newPriority}" no projeto "${projectName}".`,
+      message: `${actorName} alterou a prioridade da tarefa "${cardTitle}" para "${newPriority}" no projeto "${projectName}".`,
       link: `/project/${projectId}?card=${cardId}`,
     });
     await NotificationService.sendPriorityChangeNotification(cardId, cardTitle, newPriority, projectName, projectId);
   };
 
   /** Sub-tarefa concluída */
-  notifySubtaskComplete = async (subtaskId: string, subtaskTitle: string, parentCardTitle: string, projectId: string, targetUserId: string) => {
-    await this.createNotification({
+  const notifySubtaskComplete = async (subtaskId: string, subtaskTitle: string, parentCardTitle: string, projectId: string, targetUserId: string) => {
+    await createNotification({
       userId: targetUserId,
       actorId: user?.id ?? null,
       projectId,
@@ -166,8 +166,8 @@ export function useNotifications() {
      ============================================================ */
 
   /** Prazo em 24h */
-  notifyDue24h = async (cardId: string, cardTitle: string, projectId: string) => {
-    await this.createNotification({
+  const notifyDue24h = async (cardId: string, cardTitle: string, projectId: string) => {
+    await createNotification({
       userId: user!.id,
       actorId: null,
       projectId,
@@ -180,8 +180,8 @@ export function useNotifications() {
   };
 
   /** Prazo em 12h */
-  notifyDue12h = async (cardId: string, cardTitle: string, projectId: string) => {
-    await this.createNotification({
+  const notifyDue12h = async (cardId: string, cardTitle: string, projectId: string) => {
+    await createNotification({
       userId: user!.id,
       actorId: null,
       projectId,
@@ -194,8 +194,8 @@ export function useNotifications() {
   };
 
   /** Prazo em 2h */
-  notifyDue2h = async (cardId: string, cardTitle: string, projectId: string) => {
-    await this.createNotification({
+  const notifyDue2h = async (cardId: string, cardTitle: string, projectId: string) => {
+    await createNotification({
       userId: user!.id,
       actorId: null,
       projectId,
@@ -208,8 +208,8 @@ export function useNotifications() {
   };
 
   /** Tarefa atrasada (overdue) */
-  notifyOverdue = async (cardId: string, cardTitle: string, projectId: string) => {
-    await this.createNotification({
+  const notifyOverdue = async (cardId: string, cardTitle: string, projectId: string) => {
+    await createNotification({
       userId: user!.id,
       actorId: null,
       projectId,
@@ -222,8 +222,8 @@ export function useNotifications() {
   };
 
   /** Prazo estendido */
-  notifyDueDateExtended = async (cardId: string, cardTitle: string, newDueDate: string, projectId: string) => {
-    await this.createNotification({
+  const notifyDueDateExtended = async (cardId: string, cardTitle: string, newDueDate: string, projectId: string) => {
+    await createNotification({
       userId: user!.id,
       actorId: null,
       projectId,
@@ -240,8 +240,8 @@ export function useNotifications() {
      ============================================================ */
 
   /** Limite de projeto gratuito atingido */
-  notifyFreeLimitReached = async (projectName: string, projectId: string) => {
-    await this.createNotification({
+  const notifyFreeLimitReached = async (projectName: string, projectId: string) => {
+    await createNotification({
       userId: user!.id,
       actorId: null,
       projectId,
@@ -254,8 +254,8 @@ export function useNotifications() {
   };
 
   /** Falha de sincronização offline */
-  notifyOfflineSyncFailed = async (itemType: string, itemTitle: string, projectId?: string) => {
-    await this.createNotification({
+  const notifyOfflineSyncFailed = async (itemType: string, itemTitle: string, projectId?: string) => {
+    await createNotification({
       userId: user!.id,
       actorId: null,
       projectId: projectId ?? null,
@@ -264,5 +264,23 @@ export function useNotifications() {
       message: `Não foi possível sincronizar "${itemType}: ${itemTitle}". Tente novamente quando estiver online.`,
     });
     await NotificationService.sendOfflineSyncFailedNotification(itemType, itemTitle, projectId);
+  };
+
+  return {
+    createNotification,
+    notifyMemberAdded,
+    notifyCommentAdded,
+    notifyAccessRequestApproved,
+    notifyAccessRequestRejected,
+    notifyCardMoved,
+    notifyPriorityChanged,
+    notifySubtaskComplete,
+    notifyDue24h,
+    notifyDue12h,
+    notifyDue2h,
+    notifyOverdue,
+    notifyDueDateExtended,
+    notifyFreeLimitReached,
+    notifyOfflineSyncFailed,
   };
 }
