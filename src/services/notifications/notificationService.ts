@@ -8,7 +8,7 @@ export class NotificationService {
   static async initChannels(): Promise<void> {
     try {
       await LocalNotifications.createChannel({
-        id: 'flowban_notifications',
+        id: 'flowban_notifications_v2',
         name: 'Alertas e Prazos do FlowBan',
         description: 'Notificações de alta importância, lembretes de tarefas e prazos',
         importance: 5, // IMPORTANCE_HIGH (banner popup, som, vibração e exibição em segundo plano)
@@ -17,7 +17,7 @@ export class NotificationService {
         lights: true,
         lightColor: '#863BFF'
       });
-      console.log('[Notification] Canal "flowban_notifications" configurado com sucesso.');
+      console.log('[Notification] Canal "flowban_notifications_v2" configurado com sucesso.');
     } catch (err) {
       console.warn('Falha ao registrar canal de notificações:', err);
     }
@@ -71,7 +71,7 @@ export class NotificationService {
             body,
             id: notificationId,
             schedule: { at: new Date() },
-            channelId: 'flowban_notifications',
+            channelId: 'flowban_notifications_v2',
             smallIcon: 'ic_stat_logo',
             iconColor: '#863BFF',
             extra: { cardId, projectId }
