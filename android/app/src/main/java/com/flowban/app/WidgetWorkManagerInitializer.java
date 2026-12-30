@@ -6,6 +6,8 @@ import androidx.startup.Initializer;
 import androidx.work.ExistingPeriodicWorkPolicy;
 import androidx.work.PeriodicWorkRequest;
 import androidx.work.WorkManager;
+import java.util.Collections;
+import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 public class WidgetWorkManagerInitializer implements Initializer<WorkManager> {
@@ -28,5 +30,12 @@ public class WidgetWorkManagerInitializer implements Initializer<WorkManager> {
         );
 
         return workManager;
+    }
+
+    @NonNull
+    @Override
+    public List<Class<? extends Initializer<?>>> dependencies() {
+        // Nenhuma dependência de outros inicializadores
+        return Collections.emptyList();
     }
 }

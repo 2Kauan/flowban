@@ -9,6 +9,7 @@ import android.content.SharedPreferences;
 import android.net.Uri;
 import android.widget.RemoteViews;
 import org.json.JSONArray;
+import org.json.JSONObject;
 
 public class AddTaskWidgetProvider extends AppWidgetProvider {
 
